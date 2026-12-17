@@ -25,9 +25,11 @@ everything that was left out and why.
    `https://raw.githubusercontent.com/slaviboy/Melody-Songs/main/catalog/v1/catalog.json`, or from the jsDelivr copy
    of this repository (`https://cdn.jsdelivr.net/gh/slaviboy/Melody-Songs@main/catalog/v1/catalog.json`) when GitHub
    cannot be reached.
-2. When you open a song, it downloads that work's pack the same way, checks its size and SHA-256 against the
-   catalogue, and unpacks only the listed `.mid` files and `NOTICE.txt`, each checked by its own SHA-256.
-3. Each song's page shows the composer, the typesetter, the licence and a link to the piece's Mutopia page.
+2. When you open a song, it downloads that work's pack the same way and checks the pack's size and SHA-256 against
+   the catalogue; that checksum covers everything in the pack, `NOTICE.txt` too. It then unpacks only the listed
+   `.mid` files, each checked again by its own size and SHA-256, and `NOTICE.txt`.
+3. The player's Options → About This Song shows the composer, the typesetter, the licence with a link to it, and a
+   link to the piece's Mutopia page.
 
 ## The catalogue
 
