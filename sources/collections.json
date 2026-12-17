@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Lakh MIDI Dataset, Clean MIDI subset",
+    "url": "https://colinraffel.com/projects/lmd/",
+    "licence": "Copyrighted songs: personal or research use only",
+    "reason": "The songs are copyrighted and there is no permission to share them."
+  },
+  {
+    "name": "POP909",
+    "url": "https://github.com/music-x-lab/POP909-Dataset",
+    "licence": "MIT for the dataset; the songs themselves are copyrighted",
+    "reason": "Arrangements of copyrighted songs."
+  },
+  {
+    "name": "VGMusic.com",
+    "url": "https://www.vgmusic.com/",
+    "licence": "Copyrighted game music: personal use only",
+    "reason": "The music is copyrighted."
+  },
+  {
+    "name": "VGMIDI",
+    "url": "https://github.com/lucasnfe/vgmidi",
+    "licence": "No licence stated",
+    "reason": "No licence, and arrangements of copyrighted game music."
+  },
+  {
+    "name": "MAESTRO v3.0.0",
+    "url": "https://magenta.tensorflow.org/datasets/maestro",
+    "licence": "CC BY-NC-SA 4.0",
+    "reason": "Non-commercial use only, and MelodyBand sells Premium."
+  },
+  {
+    "name": "PiJAMA",
+    "url": "https://almostimplemented.github.io/PiJAMA/",
+    "licence": "CC BY-NC 4.0",
+    "reason": "Non-commercial use only, and MelodyBand sells Premium."
+  },
+  {
+    "name": "GiantMIDI-Piano v1.2",
+    "url": "https://github.com/bytedance/GiantMIDI-Piano",
+    "licence": "CC BY 4.0",
+    "reason": "Not in this version: transcribed from recordings, so the notes are not on the beat (no readable sheet music), the hands are not separated and some composer labels are unverified."
+  },
+  {
+    "name": "Groove MIDI Dataset",
+    "url": "https://magenta.tensorflow.org/datasets/groove",
+    "licence": "CC BY 4.0",
+    "reason": "Drums only: nothing to play with two hands on a keyboard."
+  },
+  {
+    "name": "Nottingham Music Database",
+    "url": "https://github.com/jukedeck/nottingham-dataset",
+    "licence": "GPL-3.0",
+    "reason": "Not in this version: melody and chords only, under a software licence."
+  }
+]
