@@ -24,7 +24,7 @@ export const SCHEMA = 1;
 
 /**
  * The only licences a song may have: each lets anyone copy and share the file, also commercially, with no technical
- * locks. A song keeps the version its typesetter published it under (see README.md, "Which licence version").
+ * locks. A song keeps the version its author published it under (see README.md, "Which licence version (Mutopia)").
  */
 export const LICENCES = [
   { id: 'CC-PDDC', name: 'Public Domain (Creative Commons Public Domain Dedication)', url: 'https://creativecommons.org/licenses/publicdomain/' },
@@ -34,6 +34,7 @@ export const LICENCES = [
   { id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/' },
   { id: 'CC-BY-SA-2.5', name: 'Creative Commons Attribution-ShareAlike 2.5 Generic', url: 'https://creativecommons.org/licenses/by-sa/2.5/' },
   { id: 'CC-BY-SA-3.0', name: 'Creative Commons Attribution-ShareAlike 3.0 Unported', url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+  { id: 'CC-BY-SA-3.0-DE', name: 'Creative Commons Attribution-ShareAlike 3.0 Germany', url: 'https://creativecommons.org/licenses/by-sa/3.0/de/' },
   { id: 'CC-BY-SA-4.0', name: 'Creative Commons Attribution-ShareAlike 4.0 International', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }
 ];
 /** Licences that ask for nothing: the typesetter gave up every right. */
