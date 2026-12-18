@@ -15,7 +15,7 @@ everything that was left out and why.
 | `packs/mutopia/<composer>/<id>-<work>.7z` | One pack per work: its MIDI file(s), unchanged, and `NOTICE.txt` with the title, the typesetter, the licence and the source. 7z, LZMA2, not encrypted. |
 | `packs/pianomidi/<composer>/<song>.7z` | One pack per piano-midi.de song: its MIDI file and `NOTICE.txt` with the title, Bernd Krueger, the licence and the source. |
 | `sources/mutopia.json` | Mutopia's part: each work's Mutopia id, its LilyPond source in the Mutopia repository, and each MIDI file's name, size and SHA-256. |
-| `sources/pianomidi.json` | piano-midi.de's part: each MIDI file's name, page, date, size and SHA-256 as the site serves it, and the songs made of them (title, composer, opus, the Mutopia songs each replaces, and where a file holding several pieces is cut). |
+| `sources/pianomidi.json` | piano-midi.de's part: each MIDI file's name, page, date, size and SHA-256 as the site serves it, and the songs made of them (title, composer, opus, the Mutopia songs each replaces, where a file holding several pieces is cut, and the key of a piece in a minor key). |
 | `sources/composers.json` | Composer names, by Mutopia's composer code. |
 | `sources/collections.json` | Other collections that were looked at and are not published, and why. |
 | `tools/` | The scripts that build, check and report on all of the above. |
@@ -70,8 +70,14 @@ Bernd Krueger licenses his MIDI files under
 [CC BY-SA 3.0 Germany](https://creativecommons.org/licenses/by-sa/3.0/de/) (his
 [copyright page](http://www.piano-midi.de/copy.htm)): they may be used and adapted when credited with "Name: Bernd
 Krueger, Source: http://www.piano-midi.de", and shared only under the same licence. Each file here is his, unchanged,
-except the pieces cut out of a file that holds several (a prelude and its fugue, a theme and its variations): those
-are cut at a bar line with nothing else changed, and their `NOTICE.txt` says so.
+except in two ways, and the changed files' `NOTICE.txt` says how:
+
+- The pieces cut out of a file that holds several (a prelude and its fugue, a theme and its variations) are cut at a
+  bar line.
+- A piece in a minor key has its key signature at the start marked minor. His files mark every key as major, so Für
+  Elise's says C major (the same signature as A minor), and an app that names notes by the key would write its G♯ and
+  D♯ as A♭ and E♭. The song's `key` in `sources/pianomidi.json` names its key; the build checks that it has the file's
+  sharps or flats, so only the major/minor mark changes.
 
 Where both collections have a piece, piano-midi.de's is published: it is played by hand, with loud and soft notes,
 pedalling and a living tempo, where Mutopia's files are made from the printed score and play every note alike.
@@ -119,8 +125,8 @@ node tools/licence-report.mjs
    Add it to `sources/mutopia.json`: its Mutopia id, the path of the LilyPond file whose `\header` has its `footer`,
    and each MIDI file's name, size and SHA-256 (of the file mutopiaproject.org serves), in the order of the work.
 2. From piano-midi.de: add the file to `files` of `sources/pianomidi.json` (its name, path on the site, page, date,
-   size and SHA-256) and a song to `songs` (id, title, composer, opus, style, instrument, and `replaces` when Mutopia
-   has the same piece).
+   size and SHA-256) and a song to `songs` (id, title, composer, opus, style, instrument, `replaces` when Mutopia
+   has the same piece, and `key` when the piece is in a minor key, such as `"A minor"`).
 3. Add its composer to `sources/composers.json` if it is new.
 4. Build, verify, write the report, and commit everything together.
 

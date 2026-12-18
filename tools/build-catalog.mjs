@@ -16,7 +16,9 @@
 //   sources/pianomidi.json  Bernd Krueger's MIDI files from piano-midi.de (each one's name, size and SHA-256 as the
 //                           site serves it) and the songs made of them: a song is a whole file, or one piece cut out
 //                           of a file that holds several ("from"/"to", ticks at bar lines). A Mutopia song that a
-//                           piano-midi.de song "replaces" (the same piece, played by hand) is not published;
+//                           piano-midi.de song "replaces" (the same piece, played by hand) is not published. A song in
+//                           a minor key names it ("key": "A minor"): the files mark every key as major, so the key
+//                           signature at the song's start is set to it (the same sharps or flats, its mode changed);
 //   sources/composers.json  each composer code's display and sort names (Mutopia's codes);
 //   --mutopia <clone>       a clone of github.com/MutopiaProject/MutopiaProject at that commit, with the manifest's
 //                           licence commit fetched too: titles and typesetters come from each piece's own LilyPond
@@ -42,6 +44,7 @@ import {
 } from './lib/catalog.mjs';
 import { metreChanges, parseMidi, secondsAt, tempoMap } from './lib/midi.mjs';
 import { cutMidi } from './lib/midi-cut.mjs';
+import { keyName, parseKey, setStartKey } from './lib/midi-key.mjs';
 import { licenceAt, midiUrl, pieceFolder, pieceUrl, readPiece } from './lib/mutopia.mjs';
 
 const USER_AGENT = 'melody-songs-builder/1.0';
@@ -197,7 +200,7 @@ function fileText(latin1) {
   }
 }
 
-function pianoMidiNotice(entry, file, composer, licence, copyright) {
+function pianoMidiNotice(entry, file, composer, licence, copyright, keyChange) {
   const lines = [
     entry.title,
     [composer.name, entry.opus].filter(Boolean).join(', '),
@@ -209,10 +212,19 @@ function pianoMidiNotice(entry, file, composer, licence, copyright) {
     licence.url,
     ''
   ];
+  const key = keyChange &&
+    `its key signature at the start says ${keyChange.to}, where his file says ${keyChange.from} (the same sharps or ` +
+    'flats: his files mark every key as major).';
   if (entry.excerpt) {
     lines.push(
       `Adapted from ${pianomidi.author}'s ${file.name}, which holds more: this file is ${entry.excerpt} only.`,
       'It was cut at a bar line, with the tempo, instrument and pedal settings it starts with carried to its start.',
+      ...(key ? [`And ${key}`] : []),
+      'Nothing else was changed. It is shared under the same licence.'
+    );
+  } else if (key) {
+    lines.push(
+      `Adapted from ${pianomidi.author}'s ${file.name}: ${key}`,
       'Nothing else was changed. It is shared under the same licence.'
     );
   } else {
@@ -247,9 +259,20 @@ function buildPianoMidi(staging) {
     const original = found.get(file.sha256);
     let bytes;
     let midi;
+    let keyChange = null;
     try {
       const cut = entry.from !== undefined || entry.to !== undefined;
       bytes = cut ? cutMidi(original, entry.from ?? 0, entry.to ?? Infinity) : original;
+      if (entry.key !== undefined) {
+        const key = parseKey(entry.key);
+        if (!key) throw new Error(`key "${entry.key}" is not a key's name, such as "A minor" or "C♯ minor"`);
+        const changed = setStartKey(bytes, key.fifths, key.minor);
+        const was = keyName(changed.was.fifths, changed.was.minor);
+        if (changed.was.fifths !== key.fifths) throw new Error(`key ${entry.key} has other sharps or flats than the file's ${was}`);
+        if (changed.was.minor === key.minor) throw new Error(`key ${entry.key} is what the file says already`);
+        bytes = changed.bytes;
+        keyChange = { to: entry.key, from: was };
+      }
       midi = parseMidi(bytes);
     } catch (error) {
       errors.push(`${where}: ${error.message}`);
@@ -261,7 +284,8 @@ function buildPianoMidi(staging) {
     const packPath = `packs/pianomidi/${slug(entry.composer)}/${short}.7z`;
     const dir = path.join(staging, `pianomidi-${short}`);
     fs.mkdirSync(dir);
-    fs.writeFileSync(path.join(dir, NOTICE), pianoMidiNotice(entry, file, composer, licence, copyright?.trim().replace(/\.$/, '')));
+    fs.writeFileSync(path.join(dir, NOTICE),
+      pianoMidiNotice(entry, file, composer, licence, copyright?.trim().replace(/\.$/, ''), keyChange));
     fs.writeFileSync(path.join(dir, name), bytes);
     const built = path.join(staging, `pianomidi-${short}.7z`);
     sevenZip([...SEVEN_ZIP_ADD, built, NOTICE, name], { cwd: dir });

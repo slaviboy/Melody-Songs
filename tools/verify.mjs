@@ -15,7 +15,8 @@
 //   - every song has one of the allowed licences (refused otherwise), and attribution where the licence asks for it;
 //   - each source is described as its kind needs: Mutopia's with https links and pinned commits, piano-midi.de's with
 //     its author and the day its files were retrieved; a piano-midi.de song that is a whole file is that file,
-//     unchanged (sources/pianomidi.json's SHA-256), and the Mutopia songs it replaces are gone from the catalogue;
+//     unchanged (sources/pianomidi.json's SHA-256) but for its key's minor mark when it names a key (the packed file,
+//     its mark put back, is the site's file byte for byte), and the Mutopia songs it replaces are gone from the catalogue;
 //   - every pack has the catalogue's size and SHA-256, passes `7z t`, is not encrypted and holds exactly the
 //     catalogue's MIDI files plus NOTICE.txt (no folders, no other files), each with the catalogue's size and SHA-256;
 //   - every .7z under packs/ is in the catalogue;
@@ -32,6 +33,7 @@ import {
   CATALOG, LICENCES, LICENCE_IDS, MAX_FILE_BYTES, MIDI_NAME, NOTICE, PACK_PATH, PUBLIC_DOMAIN, ROOT, SCHEMA, SONG_ID,
   compareIds, formatCatalog, listPack, readEntry, readJson, sevenZip, sha256
 } from './lib/catalog.mjs';
+import { parseKey, setStartKey } from './lib/midi-key.mjs';
 import { licenceAt, readPiece } from './lib/mutopia.mjs';
 
 const args = process.argv.slice(2);
@@ -136,7 +138,7 @@ for (const song of catalog.songs ?? []) {
   packs.set(pack.path, entry);
 }
 
-// A replaced song is gone; a piano-midi.de song that is a whole file is that file, unchanged.
+// A replaced song is gone; a piano-midi.de song that is a whole file is that file, unchanged but for its key's mark.
 for (const [id, by] of replacedBy) if (ids.has(id)) problem(`song ${by}`, `replaces ${id}, which is still in the catalogue`);
 const pianoMidiFile = path.join(ROOT, 'sources', 'pianomidi.json');
 if (fs.existsSync(pianoMidiFile)) {
@@ -152,7 +154,20 @@ if (fs.existsSync(pianoMidiFile)) {
     }
     if (song.licence !== manifest.licence) problem(`song ${song.id}`, `licence ${song.licence}, piano-midi.de gives ${manifest.licence}`);
     const whole = entry.from === undefined && entry.to === undefined;
-    if (whole && song.file?.sha256 !== files.get(entry.file)?.sha256) problem(`song ${song.id}`, 'not piano-midi.de\'s file, unchanged');
+    const key = entry.key === undefined ? null : parseKey(entry.key);
+    if (entry.key !== undefined && !key) problem(`song ${song.id}`, `key "${entry.key}" is not a key's name`);
+    if (whole && !key && song.file?.sha256 !== files.get(entry.file)?.sha256) problem(`song ${song.id}`, 'not piano-midi.de\'s file, unchanged');
+    if (whole && key && song.pack?.path && PACK_PATH.test(song.pack.path)) {
+      // Only the key signature's mark may differ: put the site's mark back and the file must be the site's.
+      try {
+        const packed = readEntry(path.join(ROOT, ...song.pack.path.split('/')), song.file.name);
+        const { bytes, was } = setStartKey(packed, key.fifths, !key.minor);
+        if (was.fifths !== key.fifths || was.minor !== key.minor) problem(`song ${song.id}`, `its key signature is not ${entry.key}`);
+        if (sha256(bytes) !== files.get(entry.file)?.sha256) problem(`song ${song.id}`, 'not piano-midi.de\'s file with only its key marked');
+      } catch (error) {
+        problem(`song ${song.id}`, `its file: ${error.message}`);
+      }
+    }
     if (!whole && !entry.excerpt) problem(`song ${song.id}`, 'a cut without its excerpt named (for NOTICE.txt)');
   }
   for (const id of entries.keys()) if (!ids.has(id)) problem(`song ${id}`, 'in sources/pianomidi.json but not in the catalogue');

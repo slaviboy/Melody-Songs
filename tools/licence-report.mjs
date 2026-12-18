@@ -37,6 +37,7 @@ const mutopiaSongs = catalog.songs.filter((song) => song.source.id === 'mutopia'
 const pianoMidiSongs = catalog.songs.filter((song) => song.source.id === 'pianomidi');
 const entries = new Map(pianomidi.songs.map((entry) => [entry.id, entry]));
 const excerpts = pianomidi.songs.filter((entry) => entry.excerpt);
+const minorKeys = pianomidi.songs.filter((entry) => entry.key);
 const cell = (text) => String(text ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 const short = {
   'CC-PDDC': 'Public Domain', 'CC0-1.0': 'CC0 1.0', 'CC-BY-2.5': 'CC BY 2.5', 'CC-BY-3.0': 'CC BY 3.0', 'CC-BY-4.0': 'CC BY 4.0',
@@ -81,8 +82,10 @@ if (pianoMidiSource) {
   out(`- **Each piano-midi.de file is ${pianoMidiSource.author}'s own, unchanged,** byte for byte as the site serves it ` +
     '(its SHA-256 is in `sources/pianomidi.json`), except ' +
     `${count(excerpts.length, 'song', 'songs')} cut out of a file that holds several pieces (a prelude and its fugue, a theme ` +
-    'and its variations; see "Published works"). Each of those is cut at a bar line with nothing else changed, and its ' +
-    'NOTICE.txt says so.');
+    'and its variations; see "Published works"), each cut at a bar line, and ' +
+    `${count(minorKeys.length, 'song', 'songs')} in a minor key, whose key signature at the start now says so: his files mark ` +
+    'every key as major (A minor reads as C major, the same signature), and only that mark is changed. Nothing else is ' +
+    'changed, and each changed file\'s NOTICE.txt says how.');
   out(`- **Where both collections have a piece, ${pianoMidiSource.name}'s is published:** a performance played by hand, ` +
     `with its loud and soft notes, pedalling and tempo. ${count(replaced.length, 'Mutopia song is', 'Mutopia songs are')} ` +
     'not published for that reason (see "Replaced").');
@@ -117,8 +120,9 @@ const bySaDe = [
     'the licence (its link), keep any notices, credit an adaptation as one, add no technical restrictions, and share the ' +
     'file or an adaptation only under the same licence.',
   'NOTICE.txt in each pack and the song\'s page in the app give the title, Bernd Krueger, piano-midi.de and the licence ' +
-    'with its link; the files keep their own copyright texts. The excerpts say in their NOTICE.txt which file they were cut ' +
-    'from and how. Everything is shared under the same licence, and the packs are not encrypted.'
+    'with its link; the files keep their own copyright texts. The changed files (the excerpts, and the minor keys named in ' +
+    'their key signature) say in their NOTICE.txt what was changed. Everything is shared under the same licence, and the ' +
+    'packs are not encrypted.'
 ];
 const asks = {
   'CC-PDDC': publicDomain, 'CC0-1.0': publicDomain, 'CC-BY-2.5': by, 'CC-BY-3.0': by, 'CC-BY-4.0': by,
@@ -169,7 +173,7 @@ if (pianoMidiSource) {
     a.entry.file.localeCompare(b.entry.file, 'en') || (a.entry.from ?? 0) - (b.entry.from ?? 0));
   for (const { song, entry } of rows) {
     out(`| [${entry.file}](${song.source.url}) | ${cell(song.title)} | ${cell(composers.get(song.composer).name)} | ` +
-      `${entry.excerpt ? `Cut: ${cell(entry.excerpt)} only` : 'No'} |`);
+      `${[entry.excerpt && `Cut: ${cell(entry.excerpt)} only`, entry.key && `Key: ${entry.key}`].filter(Boolean).join('; ') || 'No'} |`);
   }
   out();
   out('## Replaced');

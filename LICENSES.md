@@ -18,7 +18,8 @@ files here are unchanged.
 
 **Credit for a piano-midi.de song:** as its author asks, "Name: Bernd Krueger, Source: http://www.piano-midi.de",
 with its title and the licence with its link. The files here are his, unchanged, except the pieces cut out of a file
-that holds several; their `NOTICE.txt` says which file and how.
+that holds several, and the pieces in a minor key, whose key signature at the start is marked minor (his files mark
+every key as major); their `NOTICE.txt` says which file and how.
 
 **No locks:** CC BY and CC BY-SA do not allow technical measures that restrict what the licence allows, so the packs
 are not encrypted.
