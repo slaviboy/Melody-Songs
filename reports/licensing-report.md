@@ -4,29 +4,35 @@ Written by `tools/licence-report.mjs` from `catalog/v1/catalog.json` and `source
 
 ## In short
 
-- **Published:** 846 songs from 772 works by 84 composers, all from [the Mutopia Project](https://www.mutopiaproject.org/) at commit [`f0ea248`](https://github.com/MutopiaProject/MutopiaProject/tree/f0ea248460277d69abe497f962c492d35886b1d4).
-- **Licences:** Public Domain: 443 songs (431 works); CC BY 2.5: 66 songs (58 works); CC BY 3.0: 26 songs (13 works); CC BY 4.0: 1 song (1 work); CC BY-SA 2.5: 57 songs (55 works); CC BY-SA 3.0: 163 songs (149 works); CC BY-SA 4.0: 90 songs (65 works). Nothing under any other licence is published, and nothing with a non-commercial or no-derivatives clause.
-- **Each file is the Mutopia Project's own MIDI file, unchanged.** Its SHA-256 matches the file mutopiaproject.org serves for that piece, byte for byte.
+- **Published:** 1093 songs from 1012 works by 91 composers: 753 from [the Mutopia Project](https://www.mutopiaproject.org/) at commit [`f0ea248`](https://github.com/MutopiaProject/MutopiaProject/tree/f0ea248460277d69abe497f962c492d35886b1d4), and 340 played by hand by Bernd Krueger, from [piano-midi.de](http://www.piano-midi.de/) (retrieved 2026-12-18).
+- **Licences:** Public Domain: 387 songs (377 works); CC BY 2.5: 66 songs (58 works); CC BY 3.0: 21 songs (8 works); CC BY 4.0: 1 song (1 work); CC BY-SA 2.5: 55 songs (53 works); CC BY-SA 3.0: 158 songs (144 works); CC BY-SA 3.0 DE: 340 songs (331 works); CC BY-SA 4.0: 65 songs (40 works). Nothing under any other licence is published, and nothing with a non-commercial or no-derivatives clause.
+- **Each Mutopia file is the Mutopia Project's own MIDI file, unchanged.** Its SHA-256 matches the file mutopiaproject.org serves for that piece, byte for byte.
+- **Each piano-midi.de file is Bernd Krueger's own, unchanged,** byte for byte as the site serves it (its SHA-256 is in `sources/pianomidi.json`), except 13 songs cut out of a file that holds several pieces (a prelude and its fugue, a theme and its variations; see "Published works"), each cut at a bar line, and 125 songs in a minor key, whose key signature at the start now says so: his files mark every key as major (A minor reads as C major, the same signature), and only that mark is changed. Nothing else is changed, and each changed file's NOTICE.txt says how.
+- **Where both collections have a piece, piano-midi.de's is published:** a performance played by hand, with its loud and soft notes, pedalling and tempo. 93 Mutopia songs are not published for that reason (see "Replaced").
 - **Each licence is the one the piece was published under:** its LilyPond header's `license` field at commit [`f1ca463`](https://github.com/MutopiaProject/MutopiaProject/tree/f1ca4636c6a380e3c785ef988a38cd5064b38d2a), which is what mutopiaproject.org lists for the piece (see "Which licence version" below). `node tools/verify.mjs --mutopia <clone>` reads every header again and refuses any song whose licence differs or is not allowed.
+- **piano-midi.de's licence:** its [copyright page](http://www.piano-midi.de/copy.htm) licenses Bernd Krueger's MIDI files under CC BY-SA 3.0 Germany: they may be used and adapted when credited with "Name: Bernd Krueger, Source: http://www.piano-midi.de", and shared only under the same licence.
 - **No encryption and no locks.** CC BY and CC BY-SA do not allow technical measures that restrict what the licence allows, and there is nothing to protect in public-domain files. Each pack has a SHA-256 in the catalogue instead, so the app can tell a damaged or altered download.
 
 ## What each licence asks, and how it is met
 
 | Licence | Songs | What it asks | How it is met |
 |---|---:|---|---|
-| [Public Domain](https://creativecommons.org/licenses/publicdomain/) | 443 | Nothing: the typesetter gave up every right. | Credit is given anyway, as for the others. |
+| [Public Domain](https://creativecommons.org/licenses/publicdomain/) | 387 | Nothing: the typesetter gave up every right. | Credit is given anyway, as for the others. |
 | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) | 66 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. |
-| [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 26 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. |
+| [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 21 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. |
 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 1 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. |
-| [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | 57 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
-| [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 163 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
-| [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 90 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
+| [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | 55 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
+| [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 158 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
+| [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/) | 340 | Credit the author and the source as the licensor asks ("Name: Bernd Krueger, Source: http://www.piano-midi.de"), give the licence (its link), keep any notices, credit an adaptation as one, add no technical restrictions, and share the file or an adaptation only under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, Bernd Krueger, piano-midi.de and the licence with its link; the files keep their own copyright texts. The changed files (the excerpts, and the minor keys named in their key signature) say in their NOTICE.txt what was changed. Everything is shared under the same licence, and the packs are not encrypted. |
+| [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 65 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
 
 ### Which licence version
 
 On 2026-12-12 the Mutopia Project changed the `license` field of its sources in bulk: every CC BY and CC BY-SA piece to version 4.0, and every Public Domain piece to CC0 1.0 (commits `718edf3` and `cf3a576`). Those commits give no record of the typesetters agreeing, and a copy of a work keeps the licence its author gave it. So each song here keeps the licence it was published under: the header at commit `f1ca463`, which only renamed the licences to SPDX ids. That is also the licence mutopiaproject.org shows on each piece's page. Titles, typesetters and file paths come from the later commit `f0ea248`; the MIDI files are the site's own, which the source changes after publication do not alter.
 
 ## Published works
+
+### From the Mutopia Project
 
 Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI file, in the order of the work.
 
@@ -82,11 +88,8 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [1604](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1604) | Chromatic Fantasy and Fugue, BWV 903 (Fugue) | Johann Sebastian Bach | Public Domain | Greg Louis | 1 |
 | [735](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=735) | Da Jesus an dem Kreuze stund | Johann Sebastian Bach | CC BY-SA 2.5 | Gérard Gréco | 1 |
 | [849](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=849) | Das alte Jahr vergangen ist | Johann Sebastian Bach | CC BY-SA 2.5 | Gérard Gréco | 1 |
-| [4](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=4) | Das Wohltemperierte Clavier I, Fuga I | Johann Sebastian Bach | Public Domain | Andreas Scherer | 1 |
-| [1941](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1941) | Das Wohltemperierte Clavier I, Fuga II | Johann Sebastian Bach | CC BY-SA 4.0 | Urs Metzger | 1 |
 | [569](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=569) | Das Wohltemperierte Clavier I, Fuga III | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
 | [596](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=596) | Das Wohltemperierte Clavier I, Fuga IV | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
-| [2233](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2233) | Das Wohltemperierte Clavier I, Fuga V | Johann Sebastian Bach | CC BY-SA 4.0 | Sven Reichard | 1 |
 | [988](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=988) | Das Wohltemperierte Clavier I, Fuga VI | Johann Sebastian Bach | Public Domain | Stelios Samelis | 1 |
 | [597](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=597) | Das Wohltemperierte Clavier I, Fuga VIII | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
 | [546](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=546) | Das Wohltemperierte Clavier I, Fuga X | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
@@ -97,11 +100,8 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [807](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=807) | Das Wohltemperierte Clavier I, Fuga XX | Johann Sebastian Bach | Public Domain | Stelios Samelis | 1 |
 | [1563](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1563) | Das Wohltemperierte Clavier I, Fuga XXIV | Johann Sebastian Bach | Public Domain | Itay Perl | 1 |
 | [2049](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2049) | Das Wohltemperierte Clavier I, Praeludium 24 | Johann Sebastian Bach | CC BY-SA 4.0 | Heikki Junes | 1 |
-| [5](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5) | Das Wohltemperierte Clavier I, Praeludium I | Johann Sebastian Bach | Public Domain | Tobias Erbsland | 1 |
-| [550](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=550) | Das Wohltemperierte Clavier I, Praeludium II | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
 | [561](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=561) | Das Wohltemperierte Clavier I, Praeludium III | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
 | [562](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=562) | Das Wohltemperierte Clavier I, Praeludium IV | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
-| [1496](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1496) | Das Wohltemperierte Clavier I, Praeludium V | Johann Sebastian Bach | Public Domain | Itay Perl | 1 |
 | [538](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=538) | Das Wohltemperierte Clavier I, Praeludium VI | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
 | [563](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=563) | Das Wohltemperierte Clavier I, Praeludium VIII | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
 | [545](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=545) | Das Wohltemperierte Clavier I, Praeludium X | Johann Sebastian Bach | Public Domain | Davide Castellone | 1 |
@@ -313,7 +313,6 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [32](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=32) | SUONATA SECONDA, FVGA TRIPLICATA From Primo Registro of the Organo Suonarino | Adriano Banchieri | Public Domain | Giampaolo Orrigo | 1 |
 | [36](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=36) | SUONATA SESTA, FVGA TRIPLICATA From Primo Registro of the Organo Suonarino | Adriano Banchieri | Public Domain | Giampaolo Orrigo | 1 |
 | [33](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=33) | SUONATA TERZA, FVGA GRAVE From Primo Registro of the Organo Suonarino | Adriano Banchieri | Public Domain | Giampaolo Orrigo | 1 |
-| [931](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931) | Für Elise | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [904](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=904) | Menuett Op. WoO 82 | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [939](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=939) | Prelude Op. WoO 55 | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [498](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=498) | Rondo A Capriccio | Ludwig van Beethoven | Public Domain | Magnus Lewis-Smith | 1 |
@@ -329,24 +328,15 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [913](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=913) | Sonata No. 19 (2nd Movement: Rondo-Allegro) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [776](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=776) | Sonata No. 20 (1st Movement: Allegro, ma non troppo) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [777](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=777) | Sonata No. 20 (2nd Movement: Tempo di Menuetto) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
-| [288](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=288) | Sonata No. 23 “Appassionata” (2nd Movement: Andante con moto) | Ludwig van Beethoven | Public Domain | Andreas Scherer | 1 |
-| [937](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=937) | Sonata No. 23 “Appassionata” (3rd Movement: Allegro, ma non troppo - Presto) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [1137](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1137) | Sonata No. 24 (1st Movement: Adagio cantabile) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [1161](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1161) | Sonata No. 24 (2nd Movement: Allegro vivace) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [955](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=955) | Sonata No. 25 (1st Movement: Presto alla tedesca) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [956](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=956) | Sonata No. 25 (2nd Movement: Andante) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [957](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=957) | Sonata No. 25 (3rd Movement: Vivace) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
-| [906](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=906) | Sonata No. 27 (1st Movement: Mit Lebhaftigkeit) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
-| [909](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=909) | Sonata No. 27 (2nd Movement: Nicht zu geschwind) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [1022](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1022) | Sonata No. 32 (1st Movement) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
-| [778](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=778) | Sonata No. 5 (1st Movement: Allegro molto e con brio) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
-| [779](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=779) | Sonata No. 5 (3rd Movement: Prestissimo) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [992](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=992) | Sonata No. 6 (1st Movement: Allegro) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [993](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=993) | Sonata No. 6 (2nd Movement: Allegretto) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
 | [994](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=994) | Sonata No. 6 (3rd Movement: Presto) | Ludwig van Beethoven | Public Domain | Stelios Samelis | 1 |
-| [299](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=299) | Sonata No. 8 “Pathétique” (1st Movement: Grave, Allegro molto e con brio) | Ludwig van Beethoven | Public Domain | Chris Sawer | 1 |
-| [295](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=295) | Sonata No. 8 “Pathétique” (2nd Movement: Adagio cantabile) | Ludwig van Beethoven | Public Domain | Chris Sawer | 1 |
-| [296](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=296) | Sonata No. 8 “Pathétique” (3rd Movement: Rondo) | Ludwig van Beethoven | Public Domain | Chris Sawer | 1 |
 | [45](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=45) | 3. Satz aus der Sonate in G-Dur | Jiří Antonín Benda | Public Domain | Rune Zedeler | 1 |
 | [635](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=635) | Carmen - Prelude | Georges Bizet | CC BY-SA 2.5 | Alex O'S | 1 |
 | [649](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=649) | Entr'acte | Georges Bizet | CC BY-SA 2.5 | Alex O'S | 1 |
@@ -380,49 +370,17 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [2075](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2075) | Toccata | Dietrich Buxtehude | Public Domain | Pierre Masson | 1 |
 | [422](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=422) | Ballade number 4 | Frédéric Chopin | Public Domain | Bruce J Keeler | 1 |
 | [508](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=508) | Etüde a-moll | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
-| [489](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=489) | Etüde As-Dur | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
-| [914](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=914) | Etüde C-Dur | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
-| [743](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=743) | Etüde c-moll | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
 | [484](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=484) | Etüde f-moll | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
-| [757](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=757) | Etüde f-moll | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
 | [1682](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1682) | Mazurka: Op.33, No.1 | Frédéric Chopin | CC BY 3.0 | Ryan Prince | 1 |
 | [1687](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1687) | Mazurka: Op.6, No.1 | Frédéric Chopin | CC BY 3.0 | Ryan Prince | 1 |
 | [1590](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1590) | Nocturne | Frédéric Chopin | CC BY-SA 3.0 | Renato Biolcati Rinaldi | 1 |
-| [486](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=486) | Nocturne 8 in Db Major | Frédéric Chopin | CC BY-SA 3.0 | Keith OHara | 1 |
 | [582](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=582) | Nocturne No. 1 in B-flat minor | Frédéric Chopin | CC BY-SA 2.5 | Benjamin D. Esham | 1 |
 | [509](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=509) | Nocturne No. 19 in E minor | Frédéric Chopin | CC BY-SA 4.0 | Benjamin D. Esham | 1 |
 | [1955](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1955) | Nocturne No. 3 | Frédéric Chopin | CC BY-SA 4.0 | Glen Larsen | 1 |
-| [2171](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2171) | Prélude 10 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2172](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2172) | Prélude 11 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2173](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2173) | Prélude 12 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2174](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2174) | Prélude 13 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2175](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2175) | Prélude 14 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2176](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2176) | Prélude 16 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2190](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2190) | Prélude 17 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2191](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2191) | Prélude 18 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2192](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2192) | Prélude 19 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2195](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2195) | Prélude 21 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2214](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2214) | Prélude 22 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2220](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2220) | Prélude 23 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2221](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2221) | Prélude 24 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2159](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2159) | Prélude 3 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2160](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2160) | Prélude 5 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2166](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2166) | Prélude 8 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [2168](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2168) | Prélude 9 | Frédéric Chopin | CC BY-SA 4.0 | Knute Snortum | 1 |
-| [921](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=921) | Prélude e-moll | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
 | [1776](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1776) | Prelude, Opus 45 | Frédéric Chopin | Public Domain | Keith OHara | 1 |
-| [411](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=411) | Prelude: Op. 28, No. 1 | Frédéric Chopin | CC BY-SA 4.0 | Donald Axel | 1 |
-| [471](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=471) | Prelude: Op. 28, No. 15 | Frédéric Chopin | Public Domain | Magnus Lewis-Smith | 1 |
-| [494](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=494) | Prelude: Op. 28, No. 2 | Frédéric Chopin | CC BY-SA 3.0 | Donald Axel | 1 |
-| [472](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=472) | Prelude: Op. 28, No. 20 | Frédéric Chopin | Public Domain | Magnus Lewis-Smith | 1 |
-| [468](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=468) | Prelude: Op. 28, No. 4 ('Suffocation') | Frédéric Chopin | Public Domain | Magnus Lewis-Smith | 1 |
-| [469](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=469) | Prelude: Op. 28, No. 6 | Frédéric Chopin | Public Domain | Magnus Lewis-Smith | 1 |
-| [1959](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1959) | Première Ballade. | Frédéric Chopin | CC BY-SA 4.0 | Javier Ruiz-Alma | 1 |
-| [1727](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1727) | Sonate 2 b-moll | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
 | [1895](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1895) | Trois Nouvelles Etudes, No. 1 F Minor | Frédéric Chopin | Public Domain | Romain Behar | 1 |
 | [511](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=511) | Walzer h-moll | Frédéric Chopin | Public Domain | Roland Goretzki | 1 |
 | [851](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=851) | Marche aux Flambeaux | Frederick Scotson Clark | Public Domain | J. Hahn | 1 |
-| [804](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=804) | Sonatina | Muzio Clementi | Public Domain | Brian D. Rude | 3 |
 | [853](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=853) | Ellen's Song | Otis Comeau | CC BY-SA 2.5 | John Comeau | 1 |
 | [907](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=907) | L'Art de toucher le clavecin | François Couperin | CC BY 2.5 | Nicolas Sceaux | 9 |
 | [2060](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2060) | 160 Eight-Measure Exercises, No. 1 | Carl Czerny | Public Domain | Manuel Castejon Limas | 1 |
@@ -457,7 +415,6 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [696](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=696) | Offertoire | Jean-François Dandrieu | CC BY-SA 2.5 | Gérard Gréco | 1 |
 | [2002](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2002) | Prélude 4: Les sons et les parfums tournent dans l'air du soir | Claude Debussy | CC BY-SA 4.0 | Knute Snortum | 1 |
 | [1777](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1777) | Première Arabesque | Claude Debussy | Public Domain | Keith OHara | 1 |
-| [1778](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778) | Suite Bergamasque: Clair de Lune | Claude Debussy | Public Domain | Keith OHara | 1 |
 | [943](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=943) | Envoi de Fleurs | Paul Delmet | Public Domain | Benjamin Intartaglia | 1 |
 | [536](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=536) | Enchanted Island | S. C. Doonan | CC BY-SA 2.5 | Stephen C. Doonan | 1 |
 | [1605](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1605) | Six sonates faciles pour le Piano Forte (I) | Jan Ladislav Dussek | CC BY-SA 3.0 | Kris Van Bruwaene | 5 |
@@ -475,8 +432,6 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [942](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=942) | The Dying Swan | Louis Moreau Gottschalk | Public Domain | Anonymous | 1 |
 | [2194](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2194) | Albumblatt in E minor | Edvard Grieg | CC BY-SA 4.0 | Knute Snortum | 1 |
 | [1628](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1628) | Lualåt (The Mountaineer's Song) | Edvard Grieg | Public Domain | Ted Stanion | 1 |
-| [2014](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2014) | Troldtog (March of the Dwarfs) | Edvard Grieg | Public Domain | Anonymous | 1 |
-| [781](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=781) | Wedding-day at Troldhaugen | Edvard Grieg | Public Domain | David Whipple | 1 |
 | [162](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=162) | Air | George Frideric Handel | Public Domain | Bas Wassink | 1 |
 | [165](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=165) | Air mit Variationen | George Frideric Handel | Public Domain | Bas Wassink | 1 |
 | [160](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=160) | Allegro | George Frideric Handel | Public Domain | Bas Wassink | 1 |
@@ -539,11 +494,8 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [1647](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1647) | Consolation, S.172 No.3 | Franz Liszt | CC BY 3.0 | Ryan Prince | 1 |
 | [1650](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1650) | Consolation, S.172 No.4 | Franz Liszt | CC BY 3.0 | Ryan Prince | 1 |
 | [236](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=236) | Second Ballade | Franz Liszt | Public Domain | Vassily Checkin | 1 |
-| [989](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=989) | Inquiétude | Felix Mendelssohn | Public Domain | Neil Puttock | 1 |
 | [589](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=589) | Lied Ohne Worte - Opus 102 No. 3 | Felix Mendelssohn | Public Domain | Stelios Samelis | 1 |
-| [592](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=592) | Lied Ohne Worte - Opus 53 No. 5 - Volkslied | Felix Mendelssohn | Public Domain | Stelios Samelis | 1 |
 | [1744](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1744) | Lieder ohne Worte, Op.85 No.1 | Felix Mendelssohn | Public Domain | Ryan Prince | 1 |
-| [1679](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1679) | Lieder ohne Worte: Venetianisches Gondellied, Op.19 No.6 | Felix Mendelssohn | CC BY 3.0 | Ryan Prince | 1 |
 | [1741](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1741) | Lieder ohne Worte: Venetianisches Gondellied, Op.30 No.6 | Felix Mendelssohn | Public Domain | Ryan Prince | 1 |
 | [2198](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2198) | MARCHE NUPTIALE (Wedding march) | Felix Mendelssohn | CC BY-SA 4.0 | Alexander Brock | 1 |
 | [1042](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1042) | Praeludium und Fuge c-Moll | Felix Mendelssohn | Public Domain | Urs Metzger | 1 |
@@ -561,19 +513,7 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [356](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=356) | Piano Sonata in C Minor - KV. 457 (1st Movement) | Wolfgang Amadeus Mozart | Public Domain | Will Oram | 1 |
 | [357](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=357) | Piano Sonata in C Minor - KV. 457 (2nd Movement) | Wolfgang Amadeus Mozart | Public Domain | Will Oram | 1 |
 | [358](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=358) | Piano Sonata in C Minor - KV. 457 (3rd Movement) | Wolfgang Amadeus Mozart | Public Domain | Will Oram | 1 |
-| [998](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=998) | Sonata Facile - First movement | Wolfgang Amadeus Mozart | CC BY-SA 3.0 | Alejandro Sierra | 1 |
-| [1007](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1007) | Sonata Facile - Second movement | Wolfgang Amadeus Mozart | CC BY-SA 3.0 | Alejandro Sierra | 1 |
-| [1027](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1027) | Sonata Facile - Third movement | Wolfgang Amadeus Mozart | CC BY-SA 3.0 | Alejandro Sierra | 1 |
 | [241](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=241) | Sonata in C major (fragment) | Wolfgang Amadeus Mozart | Public Domain | Maurizio Tomasi | 1 |
-| [613](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=613) | Sonate Opus KV 331 - Menuetto | Wolfgang Amadeus Mozart | Public Domain | Stelios Samelis | 1 |
-| [108](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108) | Sonate Opus KV 331 - Rondo Alla Turca | Wolfgang Amadeus Mozart | Public Domain | Rune Zedeler and Chris Sawer | 1 |
-| [614](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=614) | Sonate Opus KV 331 - Tema | Wolfgang Amadeus Mozart | Public Domain | Stelios Samelis | 1 |
-| [615](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=615) | Sonate Opus KV 331 - Variation 1 | Wolfgang Amadeus Mozart | Public Domain | Stelios Samelis | 1 |
-| [616](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=616) | Sonate Opus KV 331 - Variation 2 | Wolfgang Amadeus Mozart | Public Domain | Stelios Samelis | 1 |
-| [617](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=617) | Sonate Opus KV 331 - Variation 3 | Wolfgang Amadeus Mozart | Public Domain | Stelios Samelis | 1 |
-| [618](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=618) | Sonate Opus KV 331 - Variation 4 | Wolfgang Amadeus Mozart | Public Domain | Stelios Samelis | 1 |
-| [619](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=619) | Sonate Opus KV 331 - Variation 5 | Wolfgang Amadeus Mozart | Public Domain | Stelios Samelis | 1 |
-| [620](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=620) | Sonate Opus KV 331 - Variation 6 | Wolfgang Amadeus Mozart | Public Domain | Stelios Samelis | 1 |
 | [303](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=303) | Toccata prima | Georg Muffat | Public Domain | Tim Knigge | 1 |
 | [208](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=208) | Siciliano | August Eberhard Müller | Public Domain | Bas Wassink | 1 |
 | [1892](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1892) | Night on Bald Mountain | Modest Mussorgsky | CC BY 3.0 | Robert Clausecker | 1 |
@@ -582,13 +522,9 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [606](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=606) | Amaryllis | A. H. Pease | Public Domain | Stan Sanderson | 1 |
 | [1057](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1057) | Gondellied | Dora Pejacsevich | Public Domain | Stjepan Brbot | 1 |
 | [191](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=191) | Rondo | Ignaz Pleyel | Public Domain | Bas Wassink | 1 |
-| [2033](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2033) | Prelude in C# minor | Sergei Rachmaninoff | CC BY-SA 4.0 | Petro Kostandy | 1 |
 | [1958](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1958) | Prelude Op. 23, No. 1 | Sergei Rachmaninoff | CC BY-SA 4.0 | Abel Cheung | 1 |
 | [2058](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2058) | Prelude Op. 23, No. 10 | Sergei Rachmaninoff | CC BY-SA 4.0 | Joshua Nichols | 1 |
-| [1960](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1960) | Prelude Op. 23, No. 2 | Sergei Rachmaninoff | CC BY-SA 4.0 | Abel Cheung | 1 |
-| [1990](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1990) | Prelude Op. 23, No. 3 | Sergei Rachmaninoff | CC BY-SA 4.0 | Abel Cheung | 1 |
 | [1993](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1993) | Prelude Op. 23, No. 4 | Sergei Rachmaninoff | CC BY-SA 4.0 | Abel Cheung | 1 |
-| [2001](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2001) | Prelude Op. 23, No. 5 | Sergei Rachmaninoff | CC BY-SA 4.0 | Joram Berger | 1 |
 | [1996](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1996) | Prelude Op. 23, No. 6 | Sergei Rachmaninoff | CC BY-SA 4.0 | Abel Cheung | 1 |
 | [2057](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2057) | Prelude Op. 23, No. 8 | Sergei Rachmaninoff | CC BY-SA 4.0 | Glen Larsen | 1 |
 | [2052](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2052) | Prelude Op. 23, No. 9 | Sergei Rachmaninoff | CC BY-SA 4.0 | Joram Berger | 1 |
@@ -626,23 +562,12 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [133](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=133) | Praeambulum no. 4 in d | Heinrich Scheidemann | Public Domain | Tim Knigge | 1 |
 | [132](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=132) | Praeambulum no.3 in d | Heinrich Scheidemann | Public Domain | Tim Knigge | 1 |
 | [112](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=112) | Praeambulum no.5 in d | Heinrich Scheidemann | Public Domain | Tim Knigge | 1 |
-| [1195](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1195) | Impromptu in As-dur | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
-| [1552](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1552) | Impromptu in As-dur | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
-| [1721](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1721) | Impromptu in B-dur | Franz Schubert | Public Domain | Simon Otten | 1 |
-| [1192](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1192) | Impromptu in c-moll | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
-| [1551](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1551) | Impromptu in Es-dur | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
-| [1194](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1194) | Impromptu in f-moll | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
-| [1689](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1689) | Impromptu in f-moll | Franz Schubert | Public Domain | Simon Otten | 1 |
-| [1193](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1193) | Impromptu in Ges-dur | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
-| [1023](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1023) | Moments Musicaux No. 3 in F Minor | Franz Schubert | Public Domain | Claude Chaudron | 1 |
 | [1545](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1545) | Trois Marches militaires | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
 | [1546](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1546) | Trois Marches militaires | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
 | [1547](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1547) | Trois Marches militaires | Franz Schubert | Public Domain | Ph. Raynaud | 1 |
 | [758](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=758) | Ungarische Melodie | Franz Schubert | Public Domain | Felix Braun | 1 |
 | [647](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=647) | Album pour la jeunesse - 1.Mélodie | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
-| [659](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659) | Album pour la jeunesse - 10.Le gai laboureur | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
 | [783](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=783) | Album pour la jeunesse - 11.Sicilienne | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
-| [784](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=784) | Album pour la jeunesse - 12.Le Père Fouettard | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
 | [662](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=662) | Album pour la jeunesse - 13.Mai, cher Mai, ... | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
 | [786](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=786) | Album pour la jeunesse - 14.Petite Etude | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
 | [676](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=676) | Album pour la jeunesse - 16.Premier chagrin | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
@@ -660,13 +585,6 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [655](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=655) | Album pour la jeunesse - 8.Le cavalier sauvage | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
 | [675](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=675) | Album pour la jeunesse - 9.Chanson populaire | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
 | [665](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=665) | Feuilles d'album | Robert Schumann | CC BY-SA 2.5 | Philippe Hézaine | 1 |
-| [366](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=366) | Kinderscenen - Bittendes Kind | Robert Schumann | CC BY 3.0 | Ying-Chun Liu | 1 |
-| [355](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=355) | Kinderscenen - Curiose Geschichte | Robert Schumann | CC BY 3.0 | Ying-Chun Liu | 1 |
-| [372](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=372) | Kinderscenen - Glückes genug | Robert Schumann | Public Domain | Ying-Chun Liu | 1 |
-| [365](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=365) | Kinderscenen - Hasche-Mann | Robert Schumann | CC BY 3.0 | Ying-Chun Liu | 1 |
-| [504](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504) | Kinderscenen - Traümerei | Robert Schumann | Public Domain | Ying-Chun Liu | 1 |
-| [354](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=354) | Kinderscenen - Von fremden Ländern und Menschen | Robert Schumann | Public Domain | Ying-Chun Liu | 1 |
-| [374](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=374) | Kinderscenen - Wichtige Begebenheit | Robert Schumann | CC BY 3.0 | Ying-Chun Liu | 1 |
 | [314](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=314) | Romanzen | Robert Schumann | Public Domain | rune@zedeler.dk | 1 |
 | [1779](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1779) | Prelude, Op. 11 No. 1 | Alexander Scriabin | Public Domain | Keith OHara | 1 |
 | [445](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=445) | Prelude, Op. 59, No. 2 (1910) | Alexander Scriabin | Public Domain | Federico Bruni | 1 |
@@ -697,9 +615,6 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [341](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=341) | Doumka | Pyotr Ilyich Tchaikovsky | Public Domain | Vassily Checkin | 1 |
 | [1806](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1806) | March of the Wooden Soldiers | Pyotr Ilyich Tchaikovsky | Public Domain | Anonymous | 1 |
 | [2080](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080) | Old French Song | Pyotr Ilyich Tchaikovsky | Public Domain | David McNamara | 1 |
-| [803](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=803) | The Seasons: August | Pyotr Ilyich Tchaikovsky | Public Domain | Till Rettig | 1 |
-| [1398](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1398) | The Seasons: February | Pyotr Ilyich Tchaikovsky | Public Domain | Till Rettig | 1 |
-| [1171](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1171) | The Seasons: January | Pyotr Ilyich Tchaikovsky | Public Domain | Till Rettig | 1 |
 | [932](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=932) | A solis ortus (1er verset) | Jean Titelouze | CC BY-SA 2.5 | Gérard Gréco | 1 |
 | [908](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=908) | A Solis ortus (2e verset) | Jean Titelouze | CC BY-SA 2.5 | Gérard Gréco | 1 |
 | [2015](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2015) | Ad Cœnam (2e verset) | Jean Titelouze | Public Domain | Gérard Gréco | 1 |
@@ -804,6 +719,453 @@ Sorted by composer. "Parts" is the number of songs a work gives: one per MIDI fi
 | [305](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=305) | Praeambulum Primi toni a 5 | Matthias Weckmann | Public Domain | Tim Knigge | 1 |
 | [1201](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1201) | Adagio | Charles-Marie Widor | CC BY-SA 3.0 | Bart Golsteijn | 1 |
 | [681](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=681) | Les Lanciers | Yaniewicz | Public Domain | Martin Usher | 1 |
+
+### From piano-midi.de
+
+Every file is Bernd Krueger's, under [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/). Sorted by composer; the file links to the page that lists it.
+
+| File | Song | Composer | Changed |
+|---|---|---|---|
+| [alb_esp1.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Prélude | Isaac Albéniz | Key: D minor |
+| [alb_esp2.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Tango | Isaac Albéniz | No |
+| [alb_esp3.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Malagueña | Isaac Albéniz | Key: E minor |
+| [alb_esp4.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Serenata | Isaac Albéniz | Key: G minor |
+| [alb_esp5.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Capricho Catalan | Isaac Albéniz | No |
+| [alb_esp6.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Zortzico | Isaac Albéniz | No |
+| [alb_se1.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Granada | Isaac Albéniz | No |
+| [alb_se2.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Cataluña (Curranda) | Isaac Albéniz | Key: G minor |
+| [alb_se3.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Sevilla | Isaac Albéniz | No |
+| [alb_se4.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Cádiz (Saeta) | Isaac Albéniz | No |
+| [alb_se5.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Asturias (Leyenda) | Isaac Albéniz | Key: G minor |
+| [alb_se6.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Aragon (Fantasia) | Isaac Albéniz | No |
+| [alb_se7.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Castilla (Seguidillas) | Isaac Albéniz | No |
+| [alb_se8.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Cuba (Notturno) | Isaac Albéniz | No |
+| [bach_846.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Prelude No. 1 in C major, BWV 846 | Johann Sebastian Bach | Cut: the prelude only |
+| [bach_846.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Fugue No. 1 in C major, BWV 846 | Johann Sebastian Bach | Cut: the fugue only |
+| [bach_847.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Prelude No. 2 in C minor, BWV 847 | Johann Sebastian Bach | Cut: the prelude only; Key: C minor |
+| [bach_847.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Fugue No. 2 in C minor, BWV 847 | Johann Sebastian Bach | Cut: the fugue only; Key: C minor |
+| [bach_850.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Prelude No. 5 in D major, BWV 850 | Johann Sebastian Bach | Cut: the prelude only |
+| [bach_850.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Fugue No. 5 in D major, BWV 850 | Johann Sebastian Bach | Cut: the fugue only |
+| [islamei.mid](http://www.piano-midi.de/balak.htm) | Islamey (Oriental Fantasy), Op. 18 | Mily Balakirev | No |
+| [appass_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 23 in F minor 'Appassionata', Op. 57: I. Allegro assai | Ludwig van Beethoven | Key: F minor |
+| [appass_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 23 in F minor 'Appassionata', Op. 57: II. Andante con moto | Ludwig van Beethoven | No |
+| [appass_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 23 in F minor 'Appassionata', Op. 57: III. Allegro ma non troppo | Ludwig van Beethoven | Key: F minor |
+| [beethoven_hammerklavier_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: I. Allegro | Ludwig van Beethoven | No |
+| [beethoven_hammerklavier_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: II. Scherzo | Ludwig van Beethoven | No |
+| [beethoven_hammerklavier_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: III. Adagio sostenuto | Ludwig van Beethoven | Key: F♯ minor |
+| [beethoven_hammerklavier_4.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: IV. Largo – Allegro | Ludwig van Beethoven | No |
+| [beethoven_les_adieux_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 26 in E♭ major 'Les Adieux', Op. 81a: I. Adagio | Ludwig van Beethoven | No |
+| [beethoven_les_adieux_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 26 in E♭ major 'Les Adieux', Op. 81a: II. Andante espressivo | Ludwig van Beethoven | Key: C minor |
+| [beethoven_les_adieux_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 26 in E♭ major 'Les Adieux', Op. 81a: III. Vivacissimamente | Ludwig van Beethoven | No |
+| [beethoven_opus10_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 5 in C minor, Op. 10 No. 1: I. Allegro molto e con brio | Ludwig van Beethoven | Key: C minor |
+| [beethoven_opus10_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 5 in C minor, Op. 10 No. 1: II. Adagio molto | Ludwig van Beethoven | No |
+| [beethoven_opus10_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 5 in C minor, Op. 10 No. 1: III. Prestissimo | Ludwig van Beethoven | Key: C minor |
+| [beethoven_opus22_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 11 in B♭ major, Op. 22: I. Allegro con brio | Ludwig van Beethoven | No |
+| [beethoven_opus22_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 11 in B♭ major, Op. 22: II. Adagio con molta espressione | Ludwig van Beethoven | No |
+| [beethoven_opus22_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 11 in B♭ major, Op. 22: III. Minuetto | Ludwig van Beethoven | No |
+| [beethoven_opus22_4.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 11 in B♭ major, Op. 22: IV. Rondo-Allegretto | Ludwig van Beethoven | No |
+| [beethoven_opus90_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 27 in E minor, Op. 90: I. Mit Lebhaftigkeit und durchaus mit Empfindung und Ausdruck | Ludwig van Beethoven | Key: E minor |
+| [beethoven_opus90_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 27 in E minor, Op. 90: II. Nicht zu geschwind und sehr singbar vorgetragen | Ludwig van Beethoven | No |
+| [elise.mid](http://www.piano-midi.de/beeth.htm) | Für Elise, WoO 59 | Ludwig van Beethoven | Key: A minor |
+| [mond_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 14 in C♯ minor 'Moonlight', Op. 27 No. 2: I. Adagio sostenuto | Ludwig van Beethoven | Key: C♯ minor |
+| [mond_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 14 in C♯ minor 'Moonlight', Op. 27 No. 2: II. Allegretto | Ludwig van Beethoven | No |
+| [mond_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 14 in C♯ minor 'Moonlight', Op. 27 No. 2: III. Presto agitato | Ludwig van Beethoven | Key: C♯ minor |
+| [pathetique_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 8 in C minor 'Pathétique', Op. 13: I. Grave – Allegro di molto e con brio | Ludwig van Beethoven | Key: C minor |
+| [pathetique_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 8 in C minor 'Pathétique', Op. 13: II. Adagio cantabile | Ludwig van Beethoven | No |
+| [pathetique_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 8 in C minor 'Pathétique', Op. 13: III. Rondo allegro | Ludwig van Beethoven | Key: C minor |
+| [waldstein_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 21 in C major 'Waldstein', Op. 53: I. Allegro con brio | Ludwig van Beethoven | No |
+| [waldstein_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 21 in C major 'Waldstein', Op. 53: II. Adagio molto | Ludwig van Beethoven | No |
+| [waldstein_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 21 in C major 'Waldstein', Op. 53: III. Allegro moderato | Ludwig van Beethoven | No |
+| [bor_ps1.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: In the Monastery | Alexander Borodin | Key: C♯ minor |
+| [bor_ps2.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Intermezzo | Alexander Borodin | No |
+| [bor_ps3.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Mazurka | Alexander Borodin | No |
+| [bor_ps5.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Rêverie | Alexander Borodin | No |
+| [bor_ps6.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Serenade | Alexander Borodin | No |
+| [bor_ps7.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Nocturne | Alexander Borodin | No |
+| [br_im2.mid](http://www.piano-midi.de/brahms.htm) | Fantasien, Op. 116: No. 2, Intermezzo | Johannes Brahms | Key: A minor |
+| [br_im5.mid](http://www.piano-midi.de/brahms.htm) | Fantasien, Op. 116: No. 5, Intermezzo | Johannes Brahms | Key: E minor |
+| [br_im6.mid](http://www.piano-midi.de/brahms.htm) | Fantasien, Op. 116: No. 6, Intermezzo | Johannes Brahms | No |
+| [br_rhap.mid](http://www.piano-midi.de/brahms.htm) | Klavierstücke, Op. 119: No. 4, Rhapsody | Johannes Brahms | No |
+| [brahms_opus1_1.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: I. Allegro | Johannes Brahms | No |
+| [brahms_opus1_2.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: II. Andante | Johannes Brahms | Key: C minor |
+| [brahms_opus1_3.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: III. Scherzo | Johannes Brahms | Key: E minor |
+| [brahms_opus1_4.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: IV. Finale – Allegro con fuoco | Johannes Brahms | No |
+| [brahms_opus117_1.mid](http://www.piano-midi.de/brahms.htm) | Three Intermezzi, Op. 117: No. 1 | Johannes Brahms | No |
+| [brahms_opus117_2.mid](http://www.piano-midi.de/brahms.htm) | Three Intermezzi, Op. 117: No. 2 | Johannes Brahms | Key: B♭ minor |
+| [burg_agitato.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Agitato | Friedrich Burgmüller | Key: E minor |
+| [burg_erwachen.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Awakening in the Woods | Friedrich Burgmüller | No |
+| [burg_geschwindigkeit.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Velocity | Friedrich Burgmüller | No |
+| [burg_gewitter.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Thunderstorm | Friedrich Burgmüller | Key: D minor |
+| [burg_perlen.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: The Pearls | Friedrich Burgmüller | No |
+| [burg_quelle.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: The Fountain | Friedrich Burgmüller | No |
+| [burg_spinnerlied.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Spinning Song | Friedrich Burgmüller | No |
+| [burg_sylphen.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: The Sylphs | Friedrich Burgmüller | Key: G minor |
+| [burg_trennung.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Separation | Friedrich Burgmüller | No |
+| [chp_op18.mid](http://www.piano-midi.de/chopin.htm) | Grande valse brillante in E♭ major, Op. 18 | Frédéric Chopin | No |
+| [chp_op31.mid](http://www.piano-midi.de/chopin.htm) | Scherzo No. 2 in B♭ minor, Op. 31 | Frédéric Chopin | Key: B♭ minor |
+| [chpn_op10_e01.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 10: No. 1 in C major | Frédéric Chopin | No |
+| [chpn_op10_e05.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 10: No. 5 in G♭ major, 'Black Key' | Frédéric Chopin | No |
+| [chpn_op10_e12.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 10: No. 12 in C minor, 'Revolutionary' | Frédéric Chopin | Key: C minor |
+| [chpn_op23.mid](http://www.piano-midi.de/chopin.htm) | Ballade No. 1 in G minor, Op. 23 | Frédéric Chopin | Key: G minor |
+| [chpn_op25_e1.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 1 in A♭ major, 'Aeolian Harp' | Frédéric Chopin | No |
+| [chpn_op25_e11.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 11 in A minor, 'Winter Wind' | Frédéric Chopin | Key: A minor |
+| [chpn_op25_e12.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 12 in C minor | Frédéric Chopin | Key: C minor |
+| [chpn_op25_e2.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 2 in F minor | Frédéric Chopin | Key: F minor |
+| [chpn_op25_e3.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 3 in F major | Frédéric Chopin | No |
+| [chpn_op25_e4.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 4 in A minor | Frédéric Chopin | Key: A minor |
+| [chpn_op27_1.mid](http://www.piano-midi.de/chopin.htm) | Nocturne in C♯ minor, Op. 27 No. 1 | Frédéric Chopin | Key: C♯ minor |
+| [chpn_op27_2.mid](http://www.piano-midi.de/chopin.htm) | Nocturne in D♭ major, Op. 27 No. 2 | Frédéric Chopin | No |
+| [chpn_op33_2.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 33: No. 2 | Frédéric Chopin | No |
+| [chpn_op33_4.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 33: No. 4 | Frédéric Chopin | Key: B minor |
+| [chpn_op35_1.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: I. Grave – Doppio movimento | Frédéric Chopin | Key: B♭ minor |
+| [chpn_op35_2.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: II. Scherzo | Frédéric Chopin | Key: E♭ minor |
+| [chpn_op35_3.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: III. Marche funèbre | Frédéric Chopin | Key: B♭ minor |
+| [chpn_op35_4.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: IV. Presto | Frédéric Chopin | Key: B♭ minor |
+| [chpn_op53.mid](http://www.piano-midi.de/chopin.htm) | Polonaise in A♭ major 'Heroic', Op. 53 | Frédéric Chopin | No |
+| [chpn_op66.mid](http://www.piano-midi.de/chopin.htm) | Fantaisie-Impromptu, Op. 66 | Frédéric Chopin | Key: C♯ minor |
+| [chpn_op7_1.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 7: No. 1 | Frédéric Chopin | No |
+| [chpn_op7_2.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 7: No. 2 | Frédéric Chopin | Key: A minor |
+| [chpn-p1.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 1 in C major | Frédéric Chopin | No |
+| [chpn-p10.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 10 in C♯ minor | Frédéric Chopin | Key: C♯ minor |
+| [chpn-p11.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 11 in B major | Frédéric Chopin | No |
+| [chpn-p12.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 12 in G♯ minor | Frédéric Chopin | Key: G♯ minor |
+| [chpn-p13.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 13 in F♯ major | Frédéric Chopin | No |
+| [chpn-p14.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 14 in E♭ minor | Frédéric Chopin | Key: E♭ minor |
+| [chpn-p15.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 15 in D♭ major, 'Raindrop' | Frédéric Chopin | No |
+| [chpn-p16.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 16 in B♭ minor | Frédéric Chopin | Key: B♭ minor |
+| [chpn-p17.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 17 in A♭ major | Frédéric Chopin | No |
+| [chpn-p18.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 18 in F minor | Frédéric Chopin | Key: F minor |
+| [chpn-p19.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 19 in E♭ major | Frédéric Chopin | No |
+| [chpn-p2.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 2 in A minor | Frédéric Chopin | Key: A minor |
+| [chpn-p20.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 20 in C minor | Frédéric Chopin | Key: C minor |
+| [chpn-p21.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 21 in B♭ major | Frédéric Chopin | No |
+| [chpn-p22.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 22 in G minor | Frédéric Chopin | Key: G minor |
+| [chpn-p23.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 23 in F major | Frédéric Chopin | No |
+| [chpn-p24.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 24 in D minor | Frédéric Chopin | Key: D minor |
+| [chpn-p3.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 3 in G major | Frédéric Chopin | No |
+| [chpn-p4.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 4 in E minor | Frédéric Chopin | Key: E minor |
+| [chpn-p5.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 5 in D major | Frédéric Chopin | No |
+| [chpn-p6.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 6 in B minor | Frédéric Chopin | Key: B minor |
+| [chpn-p7.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 7 in A major | Frédéric Chopin | No |
+| [chpn-p8.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 8 in F♯ minor | Frédéric Chopin | Key: F♯ minor |
+| [chpn-p9.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 9 in E major | Frédéric Chopin | No |
+| [clementi_opus36_1_1.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 1: I. Spiritoso | Muzio Clementi | No |
+| [clementi_opus36_1_2.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 1: II. Andante | Muzio Clementi | No |
+| [clementi_opus36_1_3.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 1: III. Vivace | Muzio Clementi | No |
+| [clementi_opus36_2_1.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 2: I. Allegretto | Muzio Clementi | No |
+| [clementi_opus36_2_2.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 2: II. Allegretto | Muzio Clementi | No |
+| [clementi_opus36_2_3.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 2: III. Allegro | Muzio Clementi | No |
+| [clementi_opus36_3_1.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 3: I. Spiritoso | Muzio Clementi | No |
+| [clementi_opus36_3_2.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 3: II. Un poco adagio | Muzio Clementi | No |
+| [clementi_opus36_3_3.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 3: III. Allegro | Muzio Clementi | No |
+| [clementi_opus36_4_1.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 4: I. Con spirito | Muzio Clementi | No |
+| [clementi_opus36_4_2.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 4: II. Andante con espressione | Muzio Clementi | No |
+| [clementi_opus36_4_3.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 4: III. Rondo. Allegro vivace | Muzio Clementi | No |
+| [clementi_opus36_5_1.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 5: I. Presto | Muzio Clementi | No |
+| [clementi_opus36_5_2.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 5: II. Allegro moderato | Muzio Clementi | No |
+| [clementi_opus36_5_3.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 5: III. Rondo. Allegro di molto | Muzio Clementi | No |
+| [clementi_opus36_6_1.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 6: I. Allegro con spirito | Muzio Clementi | No |
+| [clementi_opus36_6_2.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 6: II. Rondo. Allegretto spiritoso. | Muzio Clementi | No |
+| [deb_clai.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: III. Clair de lune | Claude Debussy | No |
+| [deb_menu.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: II. Menuet | Claude Debussy | Key: A minor |
+| [deb_pass.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: IV. Passepied | Claude Debussy | Key: F♯ minor |
+| [deb_prel.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: I. Prélude | Claude Debussy | No |
+| [debussy_cc_1.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 1, Doctor Gradus ad Parnassum | Claude Debussy | No |
+| [debussy_cc_2.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 2, Jimbo's Lullaby | Claude Debussy | No |
+| [debussy_cc_3.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 3, Serenade for the Doll | Claude Debussy | No |
+| [debussy_cc_4.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 4, The Snow Is Dancing | Claude Debussy | Key: D minor |
+| [debussy_cc_5.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 5, The Little Shepherd | Claude Debussy | No |
+| [debussy_cc_6.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 6, Golliwogg's Cakewalk | Claude Debussy | No |
+| [god_alb_esp2.mid](http://www.piano-midi.de/godowsky.htm) | Tango (after Albéniz) | Leopold Godowsky | No |
+| [god_chpn_op10_e01.mid](http://www.piano-midi.de/godowsky.htm) | Studies on Chopin's Études: No. 1 | Leopold Godowsky | No |
+| [gra_esp_2.mid](http://www.piano-midi.de/grana.htm) | Danzas españolas, Op. 37: No. 2, Oriental | Enrique Granados | Key: C minor |
+| [gra_esp_3.mid](http://www.piano-midi.de/grana.htm) | Danzas españolas, Op. 37: No. 3, Zarabanda | Enrique Granados | No |
+| [gra_esp_4.mid](http://www.piano-midi.de/grana.htm) | Danzas españolas, Op. 37: No. 4, Villanesca | Enrique Granados | No |
+| [grieg_album.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book IV, Op. 47: No. 2, Album Leaf | Edvard Grieg | No |
+| [grieg_berceuse.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book II, Op. 38: No. 1, Berceuse | Edvard Grieg | No |
+| [grieg_brooklet.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book VII, Op. 62: No. 4, Brooklet | Edvard Grieg | Key: B minor |
+| [grieg_butterfly.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 1, Butterfly | Edvard Grieg | No |
+| [grieg_elfentanz.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book I, Op. 12: No. 4, Fairy Dance | Edvard Grieg | Key: E minor |
+| [grieg_halling.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book II, Op. 38: No. 4, Halling | Edvard Grieg | Key: G minor |
+| [grieg_kobold.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book X, Op. 71: No. 3, Puck | Edvard Grieg | Key: E♭ minor |
+| [grieg_march.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book V, Op. 54: No. 2, Norwegian March | Edvard Grieg | No |
+| [grieg_once_upon_a_time.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book X, Op. 71: No. 1, Once Upon a Time | Edvard Grieg | Key: E minor |
+| [grieg_spring.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 6, To Spring | Edvard Grieg | No |
+| [grieg_voeglein.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 4, Little Bird | Edvard Grieg | Key: D minor |
+| [grieg_waechter.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book I, Op. 12: No. 3, Watchman's Song | Edvard Grieg | No |
+| [grieg_walzer.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book I, Op. 12: No. 2, Valse | Edvard Grieg | Key: A minor |
+| [grieg_wanderer.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 2, Solitary Traveller | Edvard Grieg | Key: B minor |
+| [grieg_wedding.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book VIII, Op. 65: No. 6, Wedding Day at Troldhaugen | Edvard Grieg | No |
+| [grieg_zwerge.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book V, Op. 54: No. 3, March of the Dwarfs | Edvard Grieg | Key: D minor |
+| [hay_40_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in G major, Hob. XVI:40: I. Allegro e innocente | Joseph Haydn | No |
+| [hay_40_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in G major, Hob. XVI:40: II. Presto | Joseph Haydn | No |
+| [haydn_33_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in D major, Hob. XVI:33: I. Allegro | Joseph Haydn | No |
+| [haydn_33_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in D major, Hob. XVI:33: II. Adagio | Joseph Haydn | Key: D minor |
+| [haydn_33_3.mid](http://www.piano-midi.de/haydn.htm) | Sonata in D major, Hob. XVI:33: III. Tempo di Menuet | Joseph Haydn | No |
+| [haydn_35_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in C major, Hob. XVI:35: I. Allegro con brio | Joseph Haydn | No |
+| [haydn_35_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in C major, Hob. XVI:35: II. Adagio | Joseph Haydn | No |
+| [haydn_35_3.mid](http://www.piano-midi.de/haydn.htm) | Sonata in C major, Hob. XVI:35: III. Finale Allegro | Joseph Haydn | No |
+| [haydn_43_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in A♭ major, Hob. XVI:43: I. Moderato | Joseph Haydn | No |
+| [haydn_43_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in A♭ major, Hob. XVI:43: II. Menuet | Joseph Haydn | No |
+| [haydn_43_3.mid](http://www.piano-midi.de/haydn.htm) | Sonata in A♭ major, Hob. XVI:43: III. Rondo Presto | Joseph Haydn | No |
+| [haydn_7_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in C major, Hob. XVI:7: I. Allegro moderato | Joseph Haydn | No |
+| [haydn_7_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in C major, Hob. XVI:7: II. Menuet | Joseph Haydn | No |
+| [haydn_7_3.mid](http://www.piano-midi.de/haydn.htm) | Sonata in C major, Hob. XVI:7: III. Finale – Allegro | Joseph Haydn | No |
+| [haydn_8_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in G major, Hob. XVI:8: I. Allegro | Joseph Haydn | No |
+| [haydn_8_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in G major, Hob. XVI:8: II. Menuett | Joseph Haydn | No |
+| [haydn_8_3.mid](http://www.piano-midi.de/haydn.htm) | Sonata in G major, Hob. XVI:8: III. Andante | Joseph Haydn | No |
+| [haydn_8_4.mid](http://www.piano-midi.de/haydn.htm) | Sonata in G major, Hob. XVI:8: IV. Allegro | Joseph Haydn | No |
+| [haydn_9_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in F major, Hob. XVI:9: I. Allegro | Joseph Haydn | No |
+| [haydn_9_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in F major, Hob. XVI:9: II. Menuet | Joseph Haydn | No |
+| [haydn_9_3.mid](http://www.piano-midi.de/haydn.htm) | Sonata in F major, Hob. XVI:9: III. Scherzo | Joseph Haydn | No |
+| [liz_donjuan.mid](http://www.piano-midi.de/liszt.htm) | Réminiscences de Don Juan, S. 418 | Franz Liszt | Key: A minor |
+| [liz_et_trans4.mid](http://www.piano-midi.de/liszt.htm) | Transcendental Études, S. 139: No. 4, 'Mazeppa' | Franz Liszt | Key: D minor |
+| [liz_et_trans5.mid](http://www.piano-midi.de/liszt.htm) | Transcendental Études, S. 139: No. 5, 'Feux follets' | Franz Liszt | No |
+| [liz_et_trans8.mid](http://www.piano-midi.de/liszt.htm) | Transcendental Études, S. 139: No. 8, 'Wilde Jagd' | Franz Liszt | Key: C minor |
+| [liz_et1.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 1 | Franz Liszt | Key: G minor |
+| [liz_et2.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 2 | Franz Liszt | No |
+| [liz_et3.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 3, 'La Campanella' | Franz Liszt | Key: G♯ minor |
+| [liz_et4.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 4 | Franz Liszt | No |
+| [liz_et5.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 5 | Franz Liszt | No |
+| [liz_et6.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 6 | Franz Liszt | Key: A minor |
+| [liz_liebestraum.mid](http://www.piano-midi.de/liszt.htm) | Liebesträume, S. 541: No. 3 | Franz Liszt | No |
+| [liz_rhap02.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 2 | Franz Liszt | Key: C♯ minor |
+| [liz_rhap09.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 9, 'Carnival in Pest' | Franz Liszt | No |
+| [liz_rhap10.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 10 | Franz Liszt | No |
+| [liz_rhap12.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 12 | Franz Liszt | Key: C♯ minor |
+| [liz_rhap15.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 15, 'Rákóczi March' | Franz Liszt | Key: A minor |
+| [mendel_op19_1.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 1 | Felix Mendelssohn | No |
+| [mendel_op19_2.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 2 | Felix Mendelssohn | Key: A minor |
+| [mendel_op19_3.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 3 | Felix Mendelssohn | No |
+| [mendel_op19_4.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 4 | Felix Mendelssohn | No |
+| [mendel_op19_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 5 | Felix Mendelssohn | Key: F♯ minor |
+| [mendel_op19_6.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 6, 'Venetian Gondola Song' | Felix Mendelssohn | Key: G minor |
+| [mendel_op30_1.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 1 | Felix Mendelssohn | No |
+| [mendel_op30_2.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 2 | Felix Mendelssohn | Key: B♭ minor |
+| [mendel_op30_3.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 3 | Felix Mendelssohn | No |
+| [mendel_op30_4.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 4 | Felix Mendelssohn | Key: B minor |
+| [mendel_op30_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 5 | Felix Mendelssohn | No |
+| [mendel_op53_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 4, Op. 53: No. 5, 'Folk Song' | Felix Mendelssohn | Key: A minor |
+| [mendel_op62_3.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 5, Op. 62: No. 3, 'Funeral March' | Felix Mendelssohn | Key: E minor |
+| [mendel_op62_4.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 5, Op. 62: No. 4, 'Morning Song' | Felix Mendelssohn | No |
+| [mendel_op62_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 5, Op. 62: No. 5, 'Venetian Gondola Song' | Felix Mendelssohn | Key: A minor |
+| [mos_op36_6.mid](http://www.piano-midi.de/moszkowski.htm) | Pièces caractéristiques, Op. 36: No. 6, Étincelles | Moritz Moszkowski | No |
+| [mz_311_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 8 in D major, K. 311: I. Allegro con spirito | Wolfgang Amadeus Mozart | No |
+| [mz_311_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 8 in D major, K. 311: II. Andantino con espressione | Wolfgang Amadeus Mozart | No |
+| [mz_311_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 8 in D major, K. 311: III. Rondo Allegro | Wolfgang Amadeus Mozart | No |
+| [mz_330_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 10 in C major, K. 330: I. Allegro moderato | Wolfgang Amadeus Mozart | No |
+| [mz_330_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 10 in C major, K. 330: II. Andante cantabile | Wolfgang Amadeus Mozart | No |
+| [mz_330_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 10 in C major, K. 330: III. Allegretto | Wolfgang Amadeus Mozart | No |
+| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Theme | Wolfgang Amadeus Mozart | Cut: the theme only |
+| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation I | Wolfgang Amadeus Mozart | Cut: Variation I only |
+| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation II | Wolfgang Amadeus Mozart | Cut: Variation II only |
+| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation III | Wolfgang Amadeus Mozart | Cut: Variation III only; Key: A minor |
+| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation IV | Wolfgang Amadeus Mozart | Cut: Variation IV only |
+| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation V (Adagio) | Wolfgang Amadeus Mozart | Cut: Variation V (Adagio) only |
+| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation VI (Allegro) | Wolfgang Amadeus Mozart | Cut: Variation VI (Allegro) only |
+| [mz_331_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: II. Menuetto | Wolfgang Amadeus Mozart | No |
+| [mz_331_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: III. Rondo alla Turca | Wolfgang Amadeus Mozart | Key: A minor |
+| [mz_332_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 12 in F major, K. 332: I. Allegro | Wolfgang Amadeus Mozart | No |
+| [mz_332_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 12 in F major, K. 332: II. Adagio | Wolfgang Amadeus Mozart | No |
+| [mz_332_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 12 in F major, K. 332: III. Assai allegro | Wolfgang Amadeus Mozart | No |
+| [mz_333_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 13 in B♭ major, K. 333: I. Allegro | Wolfgang Amadeus Mozart | No |
+| [mz_333_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 13 in B♭ major, K. 333: II. Andante cantabile | Wolfgang Amadeus Mozart | No |
+| [mz_333_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 13 in B♭ major, K. 333: III. Allegretto grazioso | Wolfgang Amadeus Mozart | No |
+| [mz_545_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 16 in C major 'Sonata facile', K. 545: I. Allegro | Wolfgang Amadeus Mozart | No |
+| [mz_545_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 16 in C major 'Sonata facile', K. 545: II. Andante | Wolfgang Amadeus Mozart | No |
+| [mz_545_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 16 in C major 'Sonata facile', K. 545: III. Rondo Allegretto | Wolfgang Amadeus Mozart | No |
+| [mz_570_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 17 in B♭ major, K. 570: I. Allegro | Wolfgang Amadeus Mozart | No |
+| [mz_570_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 17 in B♭ major, K. 570: II. Adagio | Wolfgang Amadeus Mozart | No |
+| [mz_570_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 17 in B♭ major, K. 570: III. Allegretto | Wolfgang Amadeus Mozart | No |
+| [muss_1.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – Gnomus | Modest Mussorgsky | No |
+| [muss_2.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – Il vecchio Castello | Modest Mussorgsky | Key: A minor |
+| [muss_3.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – The Tuileries | Modest Mussorgsky | Key: A minor |
+| [muss_4.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Bydlo | Modest Mussorgsky | Key: G♯ minor |
+| [muss_5.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – Ballet of the Unhatched Chickens | Modest Mussorgsky | Key: A minor |
+| [muss_6.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Samuel Goldenberg and Schmuyle | Modest Mussorgsky | Key: B♭ minor |
+| [muss_7.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – The Market Place of Limoges – Catacombae – Con mortuis in lingua mortua | Modest Mussorgsky | Key: G minor |
+| [muss_8.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: The Hut on Chicken's Legs (Baba-Yaga) – The Great Gate of Kiev | Modest Mussorgsky | No |
+| [rac_op23_2.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 2 | Sergei Rachmaninoff | No |
+| [rac_op23_3.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 3 | Sergei Rachmaninoff | Key: D minor |
+| [rac_op23_5.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 5 | Sergei Rachmaninoff | Key: G minor |
+| [rac_op23_7.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 7 | Sergei Rachmaninoff | Key: C minor |
+| [rac_op3_2.mid](http://www.piano-midi.de/rach.htm) | Prélude in C♯ minor, Op. 3 No. 2 | Sergei Rachmaninoff | Key: C♯ minor |
+| [rac_op32_1.mid](http://www.piano-midi.de/rach.htm) | 13 Préludes, Op. 32: No. 1 | Sergei Rachmaninoff | No |
+| [rac_op32_13.mid](http://www.piano-midi.de/rach.htm) | 13 Préludes, Op. 32: No. 13 | Sergei Rachmaninoff | No |
+| [rac_op33_5.mid](http://www.piano-midi.de/rach.htm) | 8 Études-tableaux, Op. 33: No. 5 | Sergei Rachmaninoff | Key: E♭ minor |
+| [rac_op33_6.mid](http://www.piano-midi.de/rach.htm) | 8 Études-tableaux, Op. 33: No. 6 | Sergei Rachmaninoff | No |
+| [rac_op33_8.mid](http://www.piano-midi.de/rach.htm) | 8 Études-tableaux, Op. 33: No. 8 | Sergei Rachmaninoff | Key: C♯ minor |
+| [rav_eau.mid](http://www.piano-midi.de/ravel.htm) | Jeux d'eau | Maurice Ravel | No |
+| [rav_gib.mid](http://www.piano-midi.de/ravel.htm) | Gaspard de la nuit: II. Le Gibet | Maurice Ravel | Key: E♭ minor |
+| [rav_ondi.mid](http://www.piano-midi.de/ravel.htm) | Gaspard de la nuit: I. Ondine | Maurice Ravel | No |
+| [rav_scarbo.mid](http://www.piano-midi.de/ravel.htm) | Gaspard de la nuit: III. Scarbo | Maurice Ravel | Key: G♯ minor |
+| [ravel_miroirs_1.mid](http://www.piano-midi.de/ravel.htm) | Miroirs: I. Noctuelles | Maurice Ravel | No |
+| [schu_143_1.mid](http://www.piano-midi.de/schub.htm) | Sonata in A minor, D 784, Op. 143: I. Allegro giusto | Franz Schubert | Key: A minor |
+| [schu_143_2.mid](http://www.piano-midi.de/schub.htm) | Sonata in A minor, D 784, Op. 143: II. Andante | Franz Schubert | No |
+| [schu_143_3.mid](http://www.piano-midi.de/schub.htm) | Sonata in A minor, D 784, Op. 143: III. Allegro vivace | Franz Schubert | Key: A minor |
+| [schub_d760_1.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: I. Allegro con fuoco ma non troppo | Franz Schubert | No |
+| [schub_d760_2.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: II. Adagio | Franz Schubert | Key: C♯ minor |
+| [schub_d760_3.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: III. Presto | Franz Schubert | No |
+| [schub_d760_4.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: IV. Allegro | Franz Schubert | No |
+| [schub_d960_1.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: I. Molto moderato | Franz Schubert | No |
+| [schub_d960_2.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: II. Andante sostenuto | Franz Schubert | Key: C♯ minor |
+| [schub_d960_3.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: III. Scherzo – Allegro vivace con delicatezza | Franz Schubert | No |
+| [schub_d960_4.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: IV. Allegro, ma non troppo | Franz Schubert | No |
+| [schubert_D850_1.mid](http://www.piano-midi.de/schub.htm) | Sonata in D major, D 850, Op. 53: I. Allegro vivace | Franz Schubert | No |
+| [schubert_D850_2.mid](http://www.piano-midi.de/schub.htm) | Sonata in D major, D 850, Op. 53: II. Con moto | Franz Schubert | No |
+| [schubert_D850_3.mid](http://www.piano-midi.de/schub.htm) | Sonata in D major, D 850, Op. 53: III. Scherzo | Franz Schubert | No |
+| [schubert_D850_4.mid](http://www.piano-midi.de/schub.htm) | Sonata in D major, D 850, Op. 53: IV. Rondo – Allegro moderato | Franz Schubert | No |
+| [schubert_d935_1.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 1 | Franz Schubert | Key: F minor |
+| [schubert_d935_2.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 2 | Franz Schubert | No |
+| [schubert_d935_3.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 3 | Franz Schubert | No |
+| [schubert_d935_4.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 4 | Franz Schubert | Key: F minor |
+| [schuim-1.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 1 | Franz Schubert | Key: C minor |
+| [schuim-2.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 2 | Franz Schubert | No |
+| [schuim-3.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 3 | Franz Schubert | No |
+| [schuim-4.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 4 | Franz Schubert | No |
+| [schumm-1.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 1 | Franz Schubert | No |
+| [schumm-2.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 2 | Franz Schubert | No |
+| [schumm-3.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 3 | Franz Schubert | Key: F minor |
+| [schumm-4.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 4 | Franz Schubert | Key: C♯ minor |
+| [schumm-5.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 5 | Franz Schubert | Key: F minor |
+| [schumm-6.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 6 | Franz Schubert | No |
+| [schum_abegg.mid](http://www.piano-midi.de/schum.htm) | Abegg Variations, Op. 1 | Robert Schumann | No |
+| [scn15_1.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 1, Of Foreign Lands and Peoples | Robert Schumann | No |
+| [scn15_10.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 10, Almost Too Serious | Robert Schumann | Key: G♯ minor |
+| [scn15_11.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 11, Frightening | Robert Schumann | No |
+| [scn15_12.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 12, Child Falling Asleep | Robert Schumann | Key: E minor |
+| [scn15_13.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 13, The Poet Speaks | Robert Schumann | No |
+| [scn15_2.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 2, A Curious Story | Robert Schumann | No |
+| [scn15_3.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 3, Blind Man's Buff | Robert Schumann | Key: B minor |
+| [scn15_4.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 4, Pleading Child | Robert Schumann | No |
+| [scn15_5.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 5, Happy Enough | Robert Schumann | No |
+| [scn15_6.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 6, An Important Event | Robert Schumann | No |
+| [scn15_7.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 7, Träumerei | Robert Schumann | No |
+| [scn15_8.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 8, By the Fireside | Robert Schumann | No |
+| [scn15_9.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 9, Knight of the Hobby-Horse | Robert Schumann | No |
+| [scn16_1.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 1 | Robert Schumann | Key: D minor |
+| [scn16_2.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 2 | Robert Schumann | No |
+| [scn16_3.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 3 | Robert Schumann | Key: G minor |
+| [scn16_4.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 4 | Robert Schumann | No |
+| [scn16_5.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 5 | Robert Schumann | Key: G minor |
+| [scn16_6.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 6 | Robert Schumann | No |
+| [scn16_7.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 7 | Robert Schumann | Key: C minor |
+| [scn16_8.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 8 | Robert Schumann | Key: G minor |
+| [scn68_10.mid](http://www.piano-midi.de/schum.htm) | Album for the Young, Op. 68: No. 10, The Happy Farmer | Robert Schumann | No |
+| [scn68_12.mid](http://www.piano-midi.de/schum.htm) | Album for the Young, Op. 68: No. 12, Knecht Ruprecht | Robert Schumann | Key: A minor |
+| [fruehlingsrauschen.mid](http://www.piano-midi.de/sinding.htm) | Rustle of Spring, Op. 32 No. 3 | Christian Sinding | No |
+| [ty_april.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: April – Snowdrop | Pyotr Ilyich Tchaikovsky | No |
+| [ty_august.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: August – Harvest | Pyotr Ilyich Tchaikovsky | Key: B minor |
+| [ty_dezember.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: December – Christmas | Pyotr Ilyich Tchaikovsky | No |
+| [ty_februar.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: February – Carnival | Pyotr Ilyich Tchaikovsky | No |
+| [ty_januar.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: January – At the Fireside | Pyotr Ilyich Tchaikovsky | No |
+| [ty_juli.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: July – Song of the Reaper | Pyotr Ilyich Tchaikovsky | No |
+| [ty_juni.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: June – Barcarolle | Pyotr Ilyich Tchaikovsky | Key: G minor |
+| [ty_maerz.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: March – Song of the Lark | Pyotr Ilyich Tchaikovsky | Key: G minor |
+| [ty_mai.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: May – Starlight Nights | Pyotr Ilyich Tchaikovsky | No |
+| [ty_november.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: November – Troika Ride | Pyotr Ilyich Tchaikovsky | No |
+| [ty_oktober.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: October – Autumn Song | Pyotr Ilyich Tchaikovsky | Key: D minor |
+| [ty_september.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: September – The Hunt | Pyotr Ilyich Tchaikovsky | No |
+
+## Replaced
+
+These Mutopia songs are not published: piano-midi.de plays the same piece, by hand, and its song is published instead. The app opens the new song for one of these when it was played lately (`replaces` in the catalogue).
+
+| Mutopia | Replaced by |
+|---:|---|
+| [4](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=4) | The Well-Tempered Clavier, Book I: Fugue No. 1 in C major, BWV 846 (Johann Sebastian Bach) |
+| [5](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5) | The Well-Tempered Clavier, Book I: Prelude No. 1 in C major, BWV 846 (Johann Sebastian Bach) |
+| [108](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108) | Sonata No. 11 in A major, K. 331: III. Rondo alla Turca (Wolfgang Amadeus Mozart) |
+| [288](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=288) | Sonata No. 23 in F minor 'Appassionata', Op. 57: II. Andante con moto (Ludwig van Beethoven) |
+| [295](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=295) | Sonata No. 8 in C minor 'Pathétique', Op. 13: II. Adagio cantabile (Ludwig van Beethoven) |
+| [296](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=296) | Sonata No. 8 in C minor 'Pathétique', Op. 13: III. Rondo allegro (Ludwig van Beethoven) |
+| [299](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=299) | Sonata No. 8 in C minor 'Pathétique', Op. 13: I. Grave – Allegro di molto e con brio (Ludwig van Beethoven) |
+| [354](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=354) | Scenes from Childhood, Op. 15: No. 1, Of Foreign Lands and Peoples (Robert Schumann) |
+| [355](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=355) | Scenes from Childhood, Op. 15: No. 2, A Curious Story (Robert Schumann) |
+| [365](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=365) | Scenes from Childhood, Op. 15: No. 3, Blind Man's Buff (Robert Schumann) |
+| [366](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=366) | Scenes from Childhood, Op. 15: No. 4, Pleading Child (Robert Schumann) |
+| [372](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=372) | Scenes from Childhood, Op. 15: No. 5, Happy Enough (Robert Schumann) |
+| [374](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=374) | Scenes from Childhood, Op. 15: No. 6, An Important Event (Robert Schumann) |
+| [411](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=411) | Préludes, Op. 28: No. 1 in C major (Frédéric Chopin) |
+| [468](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=468) | Préludes, Op. 28: No. 4 in E minor (Frédéric Chopin) |
+| [469](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=469) | Préludes, Op. 28: No. 6 in B minor (Frédéric Chopin) |
+| [471](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=471) | Préludes, Op. 28: No. 15 in D♭ major, 'Raindrop' (Frédéric Chopin) |
+| [472](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=472) | Préludes, Op. 28: No. 20 in C minor (Frédéric Chopin) |
+| [486](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=486) | Nocturne in D♭ major, Op. 27 No. 2 (Frédéric Chopin) |
+| [489](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=489) | Études, Op. 25: No. 1 in A♭ major, 'Aeolian Harp' (Frédéric Chopin) |
+| [494](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=494) | Préludes, Op. 28: No. 2 in A minor (Frédéric Chopin) |
+| [504](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504) | Scenes from Childhood, Op. 15: No. 7, Träumerei (Robert Schumann) |
+| [550](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=550) | The Well-Tempered Clavier, Book I: Prelude No. 2 in C minor, BWV 847 (Johann Sebastian Bach) |
+| [592](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=592) | Songs without Words Book 4, Op. 53: No. 5, 'Folk Song' (Felix Mendelssohn) |
+| [613](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=613) | Sonata No. 11 in A major, K. 331: II. Menuetto (Wolfgang Amadeus Mozart) |
+| [614](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=614) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Theme (Wolfgang Amadeus Mozart) |
+| [615](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=615) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation I (Wolfgang Amadeus Mozart) |
+| [616](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=616) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation II (Wolfgang Amadeus Mozart) |
+| [617](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=617) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation III (Wolfgang Amadeus Mozart) |
+| [618](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=618) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation IV (Wolfgang Amadeus Mozart) |
+| [619](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=619) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation V (Adagio) (Wolfgang Amadeus Mozart) |
+| [620](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=620) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation VI (Allegro) (Wolfgang Amadeus Mozart) |
+| [659](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659) | Album for the Young, Op. 68: No. 10, The Happy Farmer (Robert Schumann) |
+| [743](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=743) | Études, Op. 10: No. 12 in C minor, 'Revolutionary' (Frédéric Chopin) |
+| [757](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=757) | Études, Op. 25: No. 2 in F minor (Frédéric Chopin) |
+| [778](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=778) | Sonata No. 5 in C minor, Op. 10 No. 1: I. Allegro molto e con brio (Ludwig van Beethoven) |
+| [779](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=779) | Sonata No. 5 in C minor, Op. 10 No. 1: III. Prestissimo (Ludwig van Beethoven) |
+| [781](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=781) | Lyric Pieces Book VIII, Op. 65: No. 6, Wedding Day at Troldhaugen (Edvard Grieg) |
+| [784](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=784) | Album for the Young, Op. 68: No. 12, Knecht Ruprecht (Robert Schumann) |
+| [803](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=803) | The Seasons, Op. 37a: August – Harvest (Pyotr Ilyich Tchaikovsky) |
+| [804](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=804), part 1 | Sonatina Op. 36 No. 1: I. Spiritoso (Muzio Clementi) |
+| [804](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=804), part 2 | Sonatina Op. 36 No. 1: II. Andante (Muzio Clementi) |
+| [804](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=804), part 3 | Sonatina Op. 36 No. 1: III. Vivace (Muzio Clementi) |
+| [906](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=906) | Sonata No. 27 in E minor, Op. 90: I. Mit Lebhaftigkeit und durchaus mit Empfindung und Ausdruck (Ludwig van Beethoven) |
+| [909](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=909) | Sonata No. 27 in E minor, Op. 90: II. Nicht zu geschwind und sehr singbar vorgetragen (Ludwig van Beethoven) |
+| [914](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=914) | Études, Op. 10: No. 1 in C major (Frédéric Chopin) |
+| [921](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=921) | Préludes, Op. 28: No. 4 in E minor (Frédéric Chopin) |
+| [931](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931) | Für Elise, WoO 59 (Ludwig van Beethoven) |
+| [937](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=937) | Sonata No. 23 in F minor 'Appassionata', Op. 57: III. Allegro ma non troppo (Ludwig van Beethoven) |
+| [989](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=989) | Songs without Words Book 1, Op. 19: No. 5 (Felix Mendelssohn) |
+| [998](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=998) | Sonata No. 16 in C major 'Sonata facile', K. 545: I. Allegro (Wolfgang Amadeus Mozart) |
+| [1007](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1007) | Sonata No. 16 in C major 'Sonata facile', K. 545: II. Andante (Wolfgang Amadeus Mozart) |
+| [1023](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1023) | 6 Moments musicaux, D 780, Op. 94: No. 3 (Franz Schubert) |
+| [1027](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1027) | Sonata No. 16 in C major 'Sonata facile', K. 545: III. Rondo Allegretto (Wolfgang Amadeus Mozart) |
+| [1171](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1171) | The Seasons, Op. 37a: January – At the Fireside (Pyotr Ilyich Tchaikovsky) |
+| [1192](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1192) | 4 Impromptus, D 899, Op. 90: No. 1 (Franz Schubert) |
+| [1193](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1193) | 4 Impromptus, D 899, Op. 90: No. 3 (Franz Schubert) |
+| [1194](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1194) | 4 Impromptus, D 935, Op. posth. 142: No. 1 (Franz Schubert) |
+| [1195](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1195) | 4 Impromptus, D 935, Op. posth. 142: No. 2 (Franz Schubert) |
+| [1398](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1398) | The Seasons, Op. 37a: February – Carnival (Pyotr Ilyich Tchaikovsky) |
+| [1496](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1496) | The Well-Tempered Clavier, Book I: Prelude No. 5 in D major, BWV 850 (Johann Sebastian Bach) |
+| [1551](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1551) | 4 Impromptus, D 899, Op. 90: No. 2 (Franz Schubert) |
+| [1552](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1552) | 4 Impromptus, D 899, Op. 90: No. 4 (Franz Schubert) |
+| [1679](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1679) | Songs without Words Book 1, Op. 19: No. 6, 'Venetian Gondola Song' (Felix Mendelssohn) |
+| [1689](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1689) | 4 Impromptus, D 935, Op. posth. 142: No. 4 (Franz Schubert) |
+| [1721](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1721) | 4 Impromptus, D 935, Op. posth. 142: No. 3 (Franz Schubert) |
+| [1727](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1727) | Sonata No. 2 in B♭ minor, Op. 35: IV. Presto (Frédéric Chopin) |
+| [1778](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778) | Suite bergamasque: III. Clair de lune (Claude Debussy) |
+| [1941](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1941) | The Well-Tempered Clavier, Book I: Fugue No. 2 in C minor, BWV 847 (Johann Sebastian Bach) |
+| [1959](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1959) | Ballade No. 1 in G minor, Op. 23 (Frédéric Chopin) |
+| [1960](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1960) | 10 Préludes, Op. 23: No. 2 (Sergei Rachmaninoff) |
+| [1990](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1990) | 10 Préludes, Op. 23: No. 3 (Sergei Rachmaninoff) |
+| [2001](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2001) | 10 Préludes, Op. 23: No. 5 (Sergei Rachmaninoff) |
+| [2014](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2014) | Lyric Pieces Book V, Op. 54: No. 3, March of the Dwarfs (Edvard Grieg) |
+| [2033](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2033) | Prélude in C♯ minor, Op. 3 No. 2 (Sergei Rachmaninoff) |
+| [2159](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2159) | Préludes, Op. 28: No. 3 in G major (Frédéric Chopin) |
+| [2160](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2160) | Préludes, Op. 28: No. 5 in D major (Frédéric Chopin) |
+| [2166](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2166) | Préludes, Op. 28: No. 8 in F♯ minor (Frédéric Chopin) |
+| [2168](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2168) | Préludes, Op. 28: No. 9 in E major (Frédéric Chopin) |
+| [2171](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2171) | Préludes, Op. 28: No. 10 in C♯ minor (Frédéric Chopin) |
+| [2172](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2172) | Préludes, Op. 28: No. 11 in B major (Frédéric Chopin) |
+| [2173](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2173) | Préludes, Op. 28: No. 12 in G♯ minor (Frédéric Chopin) |
+| [2174](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2174) | Préludes, Op. 28: No. 13 in F♯ major (Frédéric Chopin) |
+| [2175](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2175) | Préludes, Op. 28: No. 14 in E♭ minor (Frédéric Chopin) |
+| [2176](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2176) | Préludes, Op. 28: No. 16 in B♭ minor (Frédéric Chopin) |
+| [2190](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2190) | Préludes, Op. 28: No. 17 in A♭ major (Frédéric Chopin) |
+| [2191](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2191) | Préludes, Op. 28: No. 18 in F minor (Frédéric Chopin) |
+| [2192](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2192) | Préludes, Op. 28: No. 19 in E♭ major (Frédéric Chopin) |
+| [2195](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2195) | Préludes, Op. 28: No. 21 in B♭ major (Frédéric Chopin) |
+| [2214](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2214) | Préludes, Op. 28: No. 22 in G minor (Frédéric Chopin) |
+| [2220](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2220) | Préludes, Op. 28: No. 23 in F major (Frédéric Chopin) |
+| [2221](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2221) | Préludes, Op. 28: No. 24 in D minor (Frédéric Chopin) |
+| [2233](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2233) | The Well-Tempered Clavier, Book I: Fugue No. 5 in D major, BWV 850 (Johann Sebastian Bach) |
 
 ## Left out
 

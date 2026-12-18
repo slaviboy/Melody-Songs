@@ -13,15 +13,21 @@
 // Builds packs/ and catalog/v1/catalog.json from:
 //   sources/mutopia.json    the pieces to publish: Mutopia id, LilyPond source at the pinned commit, and each MIDI
 //                           file's name, size and SHA-256 (Mutopia's own download, byte for byte);
-//   sources/composers.json  each Mutopia composer code's display and sort names;
+//   sources/pianomidi.json  Bernd Krueger's MIDI files from piano-midi.de (each one's name, size and SHA-256 as the
+//                           site serves it) and the songs made of them: a song is a whole file, or one piece cut out
+//                           of a file that holds several ("from"/"to", ticks at bar lines). A Mutopia song that a
+//                           piano-midi.de song "replaces" (the same piece, played by hand) is not published. A song in
+//                           a minor key names it ("key": "A minor"): the files mark every key as major, so the key
+//                           signature at the song's start is set to it (the same sharps or flats, its mode changed);
+//   sources/composers.json  each composer code's display and sort names (Mutopia's codes);
 //   --mutopia <clone>       a clone of github.com/MutopiaProject/MutopiaProject at that commit, with the manifest's
 //                           licence commit fetched too: titles and typesetters come from each piece's own LilyPond
 //                           header, its licence from the same header at the licence commit (the version it was
-//                           published under; README.md, "Which licence version");
-//   --midi <folder>         where the MIDI files are (searched recursively; found by size and SHA-256, so names and
-//                           layout do not matter), e.g. a local MIDI collection; may be given more than once;
-//   --download <folder>     optional: MIDI files not found under --midi are fetched from mutopiaproject.org into this
-//                           new folder (one request a second) and checked by SHA-256 the same way.
+//                           published under; README.md, "Which licence version (Mutopia)");
+//   --midi <folder>         where the MIDI files are, Mutopia's and piano-midi.de's (searched recursively; found by
+//                           size and SHA-256, so names and layout do not matter); may be given more than once;
+//   --download <folder>     optional: MIDI files not found under --midi are fetched from mutopiaproject.org and
+//                           piano-midi.de into this new folder (one request a second) and checked by SHA-256 the same way.
 // The same input gives the same output: packs are byte-identical between builds and the catalogue has no dates.
 // A piece whose header names no allowed licence, or whose files are not found, stops the build.
 //
@@ -37,6 +43,8 @@ import {
   readJson, sevenZip, sha256
 } from './lib/catalog.mjs';
 import { metreChanges, parseMidi, secondsAt, tempoMap } from './lib/midi.mjs';
+import { cutMidi } from './lib/midi-cut.mjs';
+import { keyName, parseKey, setStartKey } from './lib/midi-key.mjs';
 import { licenceAt, midiUrl, pieceFolder, pieceUrl, readPiece } from './lib/mutopia.mjs';
 
 const USER_AGENT = 'melody-songs-builder/1.0';
@@ -56,6 +64,8 @@ if (!clone || midiRoots.length === 0) {
 }
 
 const manifest = readJson(path.join(ROOT, 'sources', 'mutopia.json'));
+const pianoMidiFile = path.join(ROOT, 'sources', 'pianomidi.json');
+const pianomidi = fs.existsSync(pianoMidiFile) ? readJson(pianoMidiFile) : { files: [], songs: [] };
 const composerNames = readJson(path.join(ROOT, 'sources', 'composers.json'));
 const head = spawnSync('git', ['-C', clone, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
 if (head !== manifest.commit) {
@@ -71,6 +81,7 @@ if (spawnSync('git', ['-C', clone, 'cat-file', '-e', `${manifest.licenceCommit}^
 
 const wanted = new Map(); // sha256 -> bytes
 for (const piece of manifest.pieces) for (const file of piece.files) wanted.set(file.sha256, file.bytes);
+for (const file of pianomidi.files) wanted.set(file.sha256, file.bytes);
 const sizes = new Set(wanted.values());
 const found = new Map(); // sha256 -> Buffer
 
@@ -105,13 +116,33 @@ async function download(piece) {
   }
 }
 
+/** piano-midi.de's file [file], from the site as its own page links it. */
+async function downloadPianoMidi(file) {
+  const target = path.join(downloadDir, `pianomidi-${file.name}`);
+  if (!fs.existsSync(target)) {
+    const url = `${pianomidi.download}${file.path}`;
+    const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Referer: `${pianomidi.download}${file.page}` } });
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+    fs.writeFileSync(target, Buffer.from(await response.arrayBuffer()));
+  }
+  const bytes = fs.readFileSync(target);
+  const hash = sha256(bytes);
+  if (wanted.has(hash) && !found.has(hash)) found.set(hash, bytes);
+}
+
 const missing = manifest.pieces.filter((piece) => piece.files.some((file) => !found.has(file.sha256)));
-if (missing.length > 0 && downloadDir) {
+const missingPianoMidi = pianomidi.files.filter((file) => !found.has(file.sha256));
+if ((missing.length > 0 || missingPianoMidi.length > 0) && downloadDir) {
   fs.mkdirSync(downloadDir, { recursive: true });
   for (const piece of missing) await download(piece);
+  for (const file of missingPianoMidi) await downloadPianoMidi(file);
 }
-const stillMissing = manifest.pieces.flatMap((piece) =>
-  piece.files.filter((file) => !found.has(file.sha256)).map((file) => `${piece.id} ${file.name}`));
+const stillMissing = [
+  ...manifest.pieces.flatMap((piece) =>
+    piece.files.filter((file) => !found.has(file.sha256)).map((file) => `${piece.id} ${file.name}`)),
+  ...pianomidi.files.filter((file) => !found.has(file.sha256)).map((file) => `piano-midi.de ${file.name}`)
+];
 if (stillMissing.length > 0) {
   console.error(`${stillMissing.length} MIDI file(s) not found (by size and SHA-256):`);
   for (const line of stillMissing.slice(0, 40)) console.error(`  ${line}`);
@@ -157,12 +188,157 @@ function noticeOf(piece, fields, footer, composer, licence) {
   return lines.join('\n');
 }
 
+// --- piano-midi.de ---------------------------------------------------------------------------------------------------
+
+/** A text of the file (a track's name), as UTF-8 when it is valid UTF-8, else as Latin-1 (as most files write it). */
+function fileText(latin1) {
+  const bytes = Buffer.from(latin1, 'latin1');
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return latin1;
+  }
+}
+
+function pianoMidiNotice(entry, file, composer, licence, copyright, keyChange) {
+  const lines = [
+    entry.title,
+    [composer.name, entry.opus].filter(Boolean).join(', '),
+    '',
+    `MIDI file by ${pianomidi.author}${copyright ? ` (${copyright})` : ''}`,
+    `Source: ${pianomidi.name}, ${pianomidi.url}${file.page} (${file.name}, ${file.date})`,
+    '',
+    `Licence: ${licence.name}`,
+    licence.url,
+    ''
+  ];
+  const key = keyChange &&
+    `its key signature at the start says ${keyChange.to}, where his file says ${keyChange.from} (the same sharps or ` +
+    'flats: his files mark every key as major).';
+  if (entry.excerpt) {
+    lines.push(
+      `Adapted from ${pianomidi.author}'s ${file.name}, which holds more: this file is ${entry.excerpt} only.`,
+      'It was cut at a bar line, with the tempo, instrument and pedal settings it starts with carried to its start.',
+      ...(key ? [`And ${key}`] : []),
+      'Nothing else was changed. It is shared under the same licence.'
+    );
+  } else if (key) {
+    lines.push(
+      `Adapted from ${pianomidi.author}'s ${file.name}: ${key}`,
+      'Nothing else was changed. It is shared under the same licence.'
+    );
+  } else {
+    lines.push(`The MIDI file in this archive is ${pianomidi.author}'s own, unchanged.`);
+  }
+  lines.push('Packed for the Learn Songs section of the MelodyBand app: https://github.com/slaviboy/Melody-Songs', '');
+  return lines.join('\n');
+}
+
+/** The piano-midi.de songs: one pack each (NOTICE.txt and the song's file). */
+function buildPianoMidi(staging) {
+  const files = new Map(pianomidi.files.map((file) => [file.name, file]));
+  const licence = LICENCES.find((known) => known.id === pianomidi.licence);
+  if (pianomidi.songs.length > 0 && !licence) errors.push(`piano-midi.de: licence ${pianomidi.licence} is not allowed`);
+  for (const entry of pianomidi.songs) {
+    const where = `song ${entry.id}`;
+    const file = files.get(entry.file);
+    const composer = composerNames[entry.composer];
+    const name = entry.name ?? entry.file;
+    if (!file) {
+      errors.push(`${where}: file ${entry.file} is not in sources/pianomidi.json`);
+      continue;
+    }
+    if (!composer) {
+      errors.push(`${where}: composer ${entry.composer} is not in sources/composers.json`);
+      continue;
+    }
+    if (!MIDI_NAME.test(name) || !/^pianomidi-[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.id) || !licence) {
+      errors.push(`${where}: a bad id or file name`);
+      continue;
+    }
+    const original = found.get(file.sha256);
+    let bytes;
+    let midi;
+    let keyChange = null;
+    try {
+      const cut = entry.from !== undefined || entry.to !== undefined;
+      bytes = cut ? cutMidi(original, entry.from ?? 0, entry.to ?? Infinity) : original;
+      if (entry.key !== undefined) {
+        const key = parseKey(entry.key);
+        if (!key) throw new Error(`key "${entry.key}" is not a key's name, such as "A minor" or "C♯ minor"`);
+        const changed = setStartKey(bytes, key.fifths, key.minor);
+        const was = keyName(changed.was.fifths, changed.was.minor);
+        if (changed.was.fifths !== key.fifths) throw new Error(`key ${entry.key} has other sharps or flats than the file's ${was}`);
+        if (changed.was.minor === key.minor) throw new Error(`key ${entry.key} is what the file says already`);
+        bytes = changed.bytes;
+        keyChange = { to: entry.key, from: was };
+      }
+      midi = parseMidi(bytes);
+    } catch (error) {
+      errors.push(`${where}: ${error.message}`);
+      continue;
+    }
+    usedComposers.add(entry.composer);
+    const copyright = parseMidi(original).tracks.map((track) => fileText(track.name ?? '')).find((text) => /copyright/i.test(text));
+    const short = entry.id.slice('pianomidi-'.length);
+    const packPath = `packs/pianomidi/${slug(entry.composer)}/${short}.7z`;
+    const dir = path.join(staging, `pianomidi-${short}`);
+    fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir, NOTICE),
+      pianoMidiNotice(entry, file, composer, licence, copyright?.trim().replace(/\.$/, ''), keyChange));
+    fs.writeFileSync(path.join(dir, name), bytes);
+    const built = path.join(staging, `pianomidi-${short}.7z`);
+    sevenZip([...SEVEN_ZIP_ADD, built, NOTICE, name], { cwd: dir });
+    const packBytes = fs.readFileSync(built);
+    const target = path.join(ROOT, ...packPath.split('/'));
+    if (!fs.existsSync(target) || !fs.readFileSync(target).equals(packBytes)) {
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, packBytes);
+    }
+    packPaths.add(packPath);
+    const played = midi.tracks.filter((track) => track.notes > 0);
+    const song = {
+      id: entry.id,
+      title: entry.title,
+      composer: entry.composer,
+      opus: entry.opus ?? '',
+      style: entry.style ?? '',
+      instrument: entry.instrument ?? '',
+      seconds: Math.round(secondsAt(midi, midi.endTick) * 10) / 10,
+      notes: played.reduce((sum, track) => sum + track.notes, 0),
+      tracks: played.length,
+      tempoChanges: tempoMap(midi).length > 1,
+      metreChanges: metreChanges(midi),
+      file: { name, bytes: bytes.length, sha256: sha256(bytes) },
+      pack: { path: packPath, bytes: packBytes.length, sha256: sha256(packBytes) },
+      licence: licence.id,
+      source: { id: 'pianomidi', url: `${pianomidi.url}${file.page}`, author: pianomidi.author, published: file.date }
+    };
+    if (entry.replaces?.length) song.replaces = entry.replaces;
+    songs.push(song);
+  }
+}
+
+// The Mutopia songs piano-midi.de's replace: each named once, and each a song the Mutopia manifest gives.
+const replaced = new Map(); // Mutopia song id -> the piano-midi.de song that replaces it
+for (const entry of pianomidi.songs) {
+  for (const id of entry.replaces ?? []) {
+    if (replaced.has(id)) errors.push(`${id} is replaced twice (${replaced.get(id)}, ${entry.id})`);
+    replaced.set(id, entry.id);
+  }
+}
+const mutopiaIds = (piece) => piece.files.map((file, i) => (piece.files.length > 1 ? `mutopia-${piece.id}-${i + 1}` : `mutopia-${piece.id}`));
+const knownIds = new Set(manifest.pieces.flatMap(mutopiaIds));
+for (const [id, by] of replaced) if (!knownIds.has(id)) errors.push(`${by} replaces ${id}, which sources/mutopia.json does not give`);
+
 const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'melody-songs-'));
 const songs = [];
 const usedComposers = new Set();
 const packPaths = new Set();
 try {
   for (const piece of manifest.pieces) {
+    // A work whose every song piano-midi.de replaces is not published (its pack goes with --prune).
+    if (mutopiaIds(piece).every((id) => replaced.has(id))) continue;
     const { fields, footer } = readPiece(clone, piece.ly);
     const where = `piece ${piece.id}`;
     if (!footer || footer.id !== piece.id) {
@@ -217,8 +393,10 @@ try {
         return;
       }
       const played = midi.tracks.filter((track) => track.notes > 0);
+      const id = mutopiaIds(piece)[i];
+      if (replaced.has(id)) return; // the work's other songs stay
       const song = {
-        id: piece.files.length > 1 ? `mutopia-${piece.id}-${i + 1}` : `mutopia-${piece.id}`,
+        id,
         title: titleOf(fields),
         composer: code,
         opus: clean(fields.mutopiaopus || fields.opus),
@@ -250,6 +428,7 @@ try {
       songs.push(song);
     });
   }
+  buildPianoMidi(staging);
 } finally {
   fs.rmSync(staging, { recursive: true, force: true });
 }
@@ -273,7 +452,13 @@ const catalog = {
     repository: manifest.repository,
     commit: manifest.commit,
     licenceCommit: manifest.licenceCommit
-  }],
+  }, ...(pianomidi.songs.length > 0 ? [{
+    id: 'pianomidi',
+    name: pianomidi.name,
+    url: pianomidi.url,
+    author: pianomidi.author,
+    retrieved: pianomidi.retrieved
+  }] : [])],
   licences: LICENCES.filter((licence) => songs.some((song) => song.licence === licence.id)),
   composers,
   songs
@@ -293,4 +478,6 @@ for (const relative of stale) {
   if (prune) fs.rmSync(path.join(ROOT, ...relative.split('/')));
   console.log(`${prune ? 'removed' : 'not in the catalogue (use --prune)'}: ${relative}`);
 }
-console.log(`${songs.length} songs from ${manifest.pieces.length} pieces in ${packPaths.size} packs; ${composers.length} composers.`);
+const fromPianoMidi = songs.filter((song) => song.source.id === 'pianomidi').length;
+console.log(`${songs.length} songs (${songs.length - fromPianoMidi} from Mutopia, ${fromPianoMidi} from piano-midi.de, which ` +
+  `replace ${replaced.size}) in ${packPaths.size} packs; ${composers.length} composers.`);
