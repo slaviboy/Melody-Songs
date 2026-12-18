@@ -7,7 +7,7 @@ Written by `tools/licence-report.mjs` from `catalog/v1/catalog.json` and `source
 - **Published:** 1093 songs from 1012 works by 91 composers: 753 from [the Mutopia Project](https://www.mutopiaproject.org/) at commit [`f0ea248`](https://github.com/MutopiaProject/MutopiaProject/tree/f0ea248460277d69abe497f962c492d35886b1d4), and 340 played by hand by Bernd Krueger, from [piano-midi.de](http://www.piano-midi.de/) (retrieved 2026-12-18).
 - **Licences:** Public Domain: 387 songs (377 works); CC BY 2.5: 66 songs (58 works); CC BY 3.0: 21 songs (8 works); CC BY 4.0: 1 song (1 work); CC BY-SA 2.5: 55 songs (53 works); CC BY-SA 3.0: 158 songs (144 works); CC BY-SA 3.0 DE: 340 songs (331 works); CC BY-SA 4.0: 65 songs (40 works). Nothing under any other licence is published, and nothing with a non-commercial or no-derivatives clause.
 - **Each Mutopia file is the Mutopia Project's own MIDI file, unchanged.** Its SHA-256 matches the file mutopiaproject.org serves for that piece, byte for byte.
-- **Each piano-midi.de file is Bernd Krueger's own, unchanged,** byte for byte as the site serves it (its SHA-256 is in `sources/pianomidi.json`), except 13 songs cut out of a file that holds several pieces (a prelude and its fugue, a theme and its variations; see "Published works"). Each of those is cut at a bar line with nothing else changed, and its NOTICE.txt says so.
+- **Each piano-midi.de file is Bernd Krueger's own, unchanged,** byte for byte as the site serves it (its SHA-256 is in `sources/pianomidi.json`), except 13 songs cut out of a file that holds several pieces (a prelude and its fugue, a theme and its variations; see "Published works"), each cut at a bar line, and 125 songs in a minor key, whose key signature at the start now says so: his files mark every key as major (A minor reads as C major, the same signature), and only that mark is changed. Nothing else is changed, and each changed file's NOTICE.txt says how.
 - **Where both collections have a piece, piano-midi.de's is published:** a performance played by hand, with its loud and soft notes, pedalling and tempo. 93 Mutopia songs are not published for that reason (see "Replaced").
 - **Each licence is the one the piece was published under:** its LilyPond header's `license` field at commit [`f1ca463`](https://github.com/MutopiaProject/MutopiaProject/tree/f1ca4636c6a380e3c785ef988a38cd5064b38d2a), which is what mutopiaproject.org lists for the piece (see "Which licence version" below). `node tools/verify.mjs --mutopia <clone>` reads every header again and refuses any song whose licence differs or is not allowed.
 - **piano-midi.de's licence:** its [copyright page](http://www.piano-midi.de/copy.htm) licenses Bernd Krueger's MIDI files under CC BY-SA 3.0 Germany: they may be used and adapted when credited with "Name: Bernd Krueger, Source: http://www.piano-midi.de", and shared only under the same licence.
@@ -23,7 +23,7 @@ Written by `tools/licence-report.mjs` from `catalog/v1/catalog.json` and `source
 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 1 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. |
 | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) | 55 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 158 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
-| [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/) | 340 | Credit the author and the source as the licensor asks ("Name: Bernd Krueger, Source: http://www.piano-midi.de"), give the licence (its link), keep any notices, credit an adaptation as one, add no technical restrictions, and share the file or an adaptation only under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, Bernd Krueger, piano-midi.de and the licence with its link; the files keep their own copyright texts. The excerpts say in their NOTICE.txt which file they were cut from and how. Everything is shared under the same licence, and the packs are not encrypted. |
+| [CC BY-SA 3.0 DE](https://creativecommons.org/licenses/by-sa/3.0/de/) | 340 | Credit the author and the source as the licensor asks ("Name: Bernd Krueger, Source: http://www.piano-midi.de"), give the licence (its link), keep any notices, credit an adaptation as one, add no technical restrictions, and share the file or an adaptation only under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, Bernd Krueger, piano-midi.de and the licence with its link; the files keep their own copyright texts. The changed files (the excerpts, and the minor keys named in their key signature) say in their NOTICE.txt what was changed. Everything is shared under the same licence, and the packs are not encrypted. |
 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 65 | Credit the creator (here the typesetter) and the title, give the licence (its link) and the source's link, keep any notices, say whether the file was changed, and add no technical restrictions. A changed version may only be shared under the same licence. | NOTICE.txt in each pack and the song's page in the app give the title, the typesetter, the licence with its link and the Mutopia page. The files are unchanged. The packs are not encrypted. They are shared under their own licence. |
 
 ### Which licence version
@@ -726,128 +726,128 @@ Every file is Bernd Krueger's, under [CC BY-SA 3.0 DE](https://creativecommons.o
 
 | File | Song | Composer | Changed |
 |---|---|---|---|
-| [alb_esp1.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Prélude | Isaac Albéniz | No |
+| [alb_esp1.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Prélude | Isaac Albéniz | Key: D minor |
 | [alb_esp2.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Tango | Isaac Albéniz | No |
-| [alb_esp3.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Malagueña | Isaac Albéniz | No |
-| [alb_esp4.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Serenata | Isaac Albéniz | No |
+| [alb_esp3.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Malagueña | Isaac Albéniz | Key: E minor |
+| [alb_esp4.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Serenata | Isaac Albéniz | Key: G minor |
 | [alb_esp5.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Capricho Catalan | Isaac Albéniz | No |
 | [alb_esp6.mid](http://www.piano-midi.de/albeniz.htm) | España, Op. 165: Zortzico | Isaac Albéniz | No |
 | [alb_se1.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Granada | Isaac Albéniz | No |
-| [alb_se2.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Cataluña (Curranda) | Isaac Albéniz | No |
+| [alb_se2.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Cataluña (Curranda) | Isaac Albéniz | Key: G minor |
 | [alb_se3.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Sevilla | Isaac Albéniz | No |
 | [alb_se4.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Cádiz (Saeta) | Isaac Albéniz | No |
-| [alb_se5.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Asturias (Leyenda) | Isaac Albéniz | No |
+| [alb_se5.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Asturias (Leyenda) | Isaac Albéniz | Key: G minor |
 | [alb_se6.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Aragon (Fantasia) | Isaac Albéniz | No |
 | [alb_se7.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Castilla (Seguidillas) | Isaac Albéniz | No |
 | [alb_se8.mid](http://www.piano-midi.de/albeniz.htm) | Suite española: Cuba (Notturno) | Isaac Albéniz | No |
 | [bach_846.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Prelude No. 1 in C major, BWV 846 | Johann Sebastian Bach | Cut: the prelude only |
 | [bach_846.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Fugue No. 1 in C major, BWV 846 | Johann Sebastian Bach | Cut: the fugue only |
-| [bach_847.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Prelude No. 2 in C minor, BWV 847 | Johann Sebastian Bach | Cut: the prelude only |
-| [bach_847.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Fugue No. 2 in C minor, BWV 847 | Johann Sebastian Bach | Cut: the fugue only |
+| [bach_847.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Prelude No. 2 in C minor, BWV 847 | Johann Sebastian Bach | Cut: the prelude only; Key: C minor |
+| [bach_847.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Fugue No. 2 in C minor, BWV 847 | Johann Sebastian Bach | Cut: the fugue only; Key: C minor |
 | [bach_850.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Prelude No. 5 in D major, BWV 850 | Johann Sebastian Bach | Cut: the prelude only |
 | [bach_850.mid](http://www.piano-midi.de/bach.htm) | The Well-Tempered Clavier, Book I: Fugue No. 5 in D major, BWV 850 | Johann Sebastian Bach | Cut: the fugue only |
 | [islamei.mid](http://www.piano-midi.de/balak.htm) | Islamey (Oriental Fantasy), Op. 18 | Mily Balakirev | No |
-| [appass_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 23 in F minor 'Appassionata', Op. 57: I. Allegro assai | Ludwig van Beethoven | No |
+| [appass_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 23 in F minor 'Appassionata', Op. 57: I. Allegro assai | Ludwig van Beethoven | Key: F minor |
 | [appass_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 23 in F minor 'Appassionata', Op. 57: II. Andante con moto | Ludwig van Beethoven | No |
-| [appass_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 23 in F minor 'Appassionata', Op. 57: III. Allegro ma non troppo | Ludwig van Beethoven | No |
+| [appass_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 23 in F minor 'Appassionata', Op. 57: III. Allegro ma non troppo | Ludwig van Beethoven | Key: F minor |
 | [beethoven_hammerklavier_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: I. Allegro | Ludwig van Beethoven | No |
 | [beethoven_hammerklavier_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: II. Scherzo | Ludwig van Beethoven | No |
-| [beethoven_hammerklavier_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: III. Adagio sostenuto | Ludwig van Beethoven | No |
+| [beethoven_hammerklavier_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: III. Adagio sostenuto | Ludwig van Beethoven | Key: F♯ minor |
 | [beethoven_hammerklavier_4.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 29 in B♭ major 'Hammerklavier', Op. 106: IV. Largo – Allegro | Ludwig van Beethoven | No |
 | [beethoven_les_adieux_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 26 in E♭ major 'Les Adieux', Op. 81a: I. Adagio | Ludwig van Beethoven | No |
-| [beethoven_les_adieux_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 26 in E♭ major 'Les Adieux', Op. 81a: II. Andante espressivo | Ludwig van Beethoven | No |
+| [beethoven_les_adieux_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 26 in E♭ major 'Les Adieux', Op. 81a: II. Andante espressivo | Ludwig van Beethoven | Key: C minor |
 | [beethoven_les_adieux_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 26 in E♭ major 'Les Adieux', Op. 81a: III. Vivacissimamente | Ludwig van Beethoven | No |
-| [beethoven_opus10_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 5 in C minor, Op. 10 No. 1: I. Allegro molto e con brio | Ludwig van Beethoven | No |
+| [beethoven_opus10_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 5 in C minor, Op. 10 No. 1: I. Allegro molto e con brio | Ludwig van Beethoven | Key: C minor |
 | [beethoven_opus10_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 5 in C minor, Op. 10 No. 1: II. Adagio molto | Ludwig van Beethoven | No |
-| [beethoven_opus10_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 5 in C minor, Op. 10 No. 1: III. Prestissimo | Ludwig van Beethoven | No |
+| [beethoven_opus10_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 5 in C minor, Op. 10 No. 1: III. Prestissimo | Ludwig van Beethoven | Key: C minor |
 | [beethoven_opus22_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 11 in B♭ major, Op. 22: I. Allegro con brio | Ludwig van Beethoven | No |
 | [beethoven_opus22_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 11 in B♭ major, Op. 22: II. Adagio con molta espressione | Ludwig van Beethoven | No |
 | [beethoven_opus22_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 11 in B♭ major, Op. 22: III. Minuetto | Ludwig van Beethoven | No |
 | [beethoven_opus22_4.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 11 in B♭ major, Op. 22: IV. Rondo-Allegretto | Ludwig van Beethoven | No |
-| [beethoven_opus90_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 27 in E minor, Op. 90: I. Mit Lebhaftigkeit und durchaus mit Empfindung und Ausdruck | Ludwig van Beethoven | No |
+| [beethoven_opus90_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 27 in E minor, Op. 90: I. Mit Lebhaftigkeit und durchaus mit Empfindung und Ausdruck | Ludwig van Beethoven | Key: E minor |
 | [beethoven_opus90_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 27 in E minor, Op. 90: II. Nicht zu geschwind und sehr singbar vorgetragen | Ludwig van Beethoven | No |
-| [elise.mid](http://www.piano-midi.de/beeth.htm) | Für Elise, WoO 59 | Ludwig van Beethoven | No |
-| [mond_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 14 in C♯ minor 'Moonlight', Op. 27 No. 2: I. Adagio sostenuto | Ludwig van Beethoven | No |
+| [elise.mid](http://www.piano-midi.de/beeth.htm) | Für Elise, WoO 59 | Ludwig van Beethoven | Key: A minor |
+| [mond_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 14 in C♯ minor 'Moonlight', Op. 27 No. 2: I. Adagio sostenuto | Ludwig van Beethoven | Key: C♯ minor |
 | [mond_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 14 in C♯ minor 'Moonlight', Op. 27 No. 2: II. Allegretto | Ludwig van Beethoven | No |
-| [mond_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 14 in C♯ minor 'Moonlight', Op. 27 No. 2: III. Presto agitato | Ludwig van Beethoven | No |
-| [pathetique_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 8 in C minor 'Pathétique', Op. 13: I. Grave – Allegro di molto e con brio | Ludwig van Beethoven | No |
+| [mond_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 14 in C♯ minor 'Moonlight', Op. 27 No. 2: III. Presto agitato | Ludwig van Beethoven | Key: C♯ minor |
+| [pathetique_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 8 in C minor 'Pathétique', Op. 13: I. Grave – Allegro di molto e con brio | Ludwig van Beethoven | Key: C minor |
 | [pathetique_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 8 in C minor 'Pathétique', Op. 13: II. Adagio cantabile | Ludwig van Beethoven | No |
-| [pathetique_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 8 in C minor 'Pathétique', Op. 13: III. Rondo allegro | Ludwig van Beethoven | No |
+| [pathetique_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 8 in C minor 'Pathétique', Op. 13: III. Rondo allegro | Ludwig van Beethoven | Key: C minor |
 | [waldstein_1.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 21 in C major 'Waldstein', Op. 53: I. Allegro con brio | Ludwig van Beethoven | No |
 | [waldstein_2.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 21 in C major 'Waldstein', Op. 53: II. Adagio molto | Ludwig van Beethoven | No |
 | [waldstein_3.mid](http://www.piano-midi.de/beeth.htm) | Sonata No. 21 in C major 'Waldstein', Op. 53: III. Allegro moderato | Ludwig van Beethoven | No |
-| [bor_ps1.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: In the Monastery | Alexander Borodin | No |
+| [bor_ps1.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: In the Monastery | Alexander Borodin | Key: C♯ minor |
 | [bor_ps2.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Intermezzo | Alexander Borodin | No |
 | [bor_ps3.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Mazurka | Alexander Borodin | No |
 | [bor_ps5.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Rêverie | Alexander Borodin | No |
 | [bor_ps6.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Serenade | Alexander Borodin | No |
 | [bor_ps7.mid](http://www.piano-midi.de/borodin.htm) | Petite Suite: Nocturne | Alexander Borodin | No |
-| [br_im2.mid](http://www.piano-midi.de/brahms.htm) | Fantasien, Op. 116: No. 2, Intermezzo | Johannes Brahms | No |
-| [br_im5.mid](http://www.piano-midi.de/brahms.htm) | Fantasien, Op. 116: No. 5, Intermezzo | Johannes Brahms | No |
+| [br_im2.mid](http://www.piano-midi.de/brahms.htm) | Fantasien, Op. 116: No. 2, Intermezzo | Johannes Brahms | Key: A minor |
+| [br_im5.mid](http://www.piano-midi.de/brahms.htm) | Fantasien, Op. 116: No. 5, Intermezzo | Johannes Brahms | Key: E minor |
 | [br_im6.mid](http://www.piano-midi.de/brahms.htm) | Fantasien, Op. 116: No. 6, Intermezzo | Johannes Brahms | No |
 | [br_rhap.mid](http://www.piano-midi.de/brahms.htm) | Klavierstücke, Op. 119: No. 4, Rhapsody | Johannes Brahms | No |
 | [brahms_opus1_1.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: I. Allegro | Johannes Brahms | No |
-| [brahms_opus1_2.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: II. Andante | Johannes Brahms | No |
-| [brahms_opus1_3.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: III. Scherzo | Johannes Brahms | No |
+| [brahms_opus1_2.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: II. Andante | Johannes Brahms | Key: C minor |
+| [brahms_opus1_3.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: III. Scherzo | Johannes Brahms | Key: E minor |
 | [brahms_opus1_4.mid](http://www.piano-midi.de/brahms.htm) | Sonata in C major, Op. 1: IV. Finale – Allegro con fuoco | Johannes Brahms | No |
 | [brahms_opus117_1.mid](http://www.piano-midi.de/brahms.htm) | Three Intermezzi, Op. 117: No. 1 | Johannes Brahms | No |
-| [brahms_opus117_2.mid](http://www.piano-midi.de/brahms.htm) | Three Intermezzi, Op. 117: No. 2 | Johannes Brahms | No |
-| [burg_agitato.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Agitato | Friedrich Burgmüller | No |
+| [brahms_opus117_2.mid](http://www.piano-midi.de/brahms.htm) | Three Intermezzi, Op. 117: No. 2 | Johannes Brahms | Key: B♭ minor |
+| [burg_agitato.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Agitato | Friedrich Burgmüller | Key: E minor |
 | [burg_erwachen.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Awakening in the Woods | Friedrich Burgmüller | No |
 | [burg_geschwindigkeit.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Velocity | Friedrich Burgmüller | No |
-| [burg_gewitter.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Thunderstorm | Friedrich Burgmüller | No |
+| [burg_gewitter.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Thunderstorm | Friedrich Burgmüller | Key: D minor |
 | [burg_perlen.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: The Pearls | Friedrich Burgmüller | No |
 | [burg_quelle.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: The Fountain | Friedrich Burgmüller | No |
 | [burg_spinnerlied.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Spinning Song | Friedrich Burgmüller | No |
-| [burg_sylphen.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: The Sylphs | Friedrich Burgmüller | No |
+| [burg_sylphen.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: The Sylphs | Friedrich Burgmüller | Key: G minor |
 | [burg_trennung.mid](http://www.piano-midi.de/burgm.htm) | Études, Op. 109: Separation | Friedrich Burgmüller | No |
 | [chp_op18.mid](http://www.piano-midi.de/chopin.htm) | Grande valse brillante in E♭ major, Op. 18 | Frédéric Chopin | No |
-| [chp_op31.mid](http://www.piano-midi.de/chopin.htm) | Scherzo No. 2 in B♭ minor, Op. 31 | Frédéric Chopin | No |
+| [chp_op31.mid](http://www.piano-midi.de/chopin.htm) | Scherzo No. 2 in B♭ minor, Op. 31 | Frédéric Chopin | Key: B♭ minor |
 | [chpn_op10_e01.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 10: No. 1 in C major | Frédéric Chopin | No |
 | [chpn_op10_e05.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 10: No. 5 in G♭ major, 'Black Key' | Frédéric Chopin | No |
-| [chpn_op10_e12.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 10: No. 12 in C minor, 'Revolutionary' | Frédéric Chopin | No |
-| [chpn_op23.mid](http://www.piano-midi.de/chopin.htm) | Ballade No. 1 in G minor, Op. 23 | Frédéric Chopin | No |
+| [chpn_op10_e12.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 10: No. 12 in C minor, 'Revolutionary' | Frédéric Chopin | Key: C minor |
+| [chpn_op23.mid](http://www.piano-midi.de/chopin.htm) | Ballade No. 1 in G minor, Op. 23 | Frédéric Chopin | Key: G minor |
 | [chpn_op25_e1.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 1 in A♭ major, 'Aeolian Harp' | Frédéric Chopin | No |
-| [chpn_op25_e11.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 11 in A minor, 'Winter Wind' | Frédéric Chopin | No |
-| [chpn_op25_e12.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 12 in C minor | Frédéric Chopin | No |
-| [chpn_op25_e2.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 2 in F minor | Frédéric Chopin | No |
+| [chpn_op25_e11.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 11 in A minor, 'Winter Wind' | Frédéric Chopin | Key: A minor |
+| [chpn_op25_e12.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 12 in C minor | Frédéric Chopin | Key: C minor |
+| [chpn_op25_e2.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 2 in F minor | Frédéric Chopin | Key: F minor |
 | [chpn_op25_e3.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 3 in F major | Frédéric Chopin | No |
-| [chpn_op25_e4.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 4 in A minor | Frédéric Chopin | No |
-| [chpn_op27_1.mid](http://www.piano-midi.de/chopin.htm) | Nocturne in C♯ minor, Op. 27 No. 1 | Frédéric Chopin | No |
+| [chpn_op25_e4.mid](http://www.piano-midi.de/chopin.htm) | Études, Op. 25: No. 4 in A minor | Frédéric Chopin | Key: A minor |
+| [chpn_op27_1.mid](http://www.piano-midi.de/chopin.htm) | Nocturne in C♯ minor, Op. 27 No. 1 | Frédéric Chopin | Key: C♯ minor |
 | [chpn_op27_2.mid](http://www.piano-midi.de/chopin.htm) | Nocturne in D♭ major, Op. 27 No. 2 | Frédéric Chopin | No |
 | [chpn_op33_2.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 33: No. 2 | Frédéric Chopin | No |
-| [chpn_op33_4.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 33: No. 4 | Frédéric Chopin | No |
-| [chpn_op35_1.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: I. Grave – Doppio movimento | Frédéric Chopin | No |
-| [chpn_op35_2.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: II. Scherzo | Frédéric Chopin | No |
-| [chpn_op35_3.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: III. Marche funèbre | Frédéric Chopin | No |
-| [chpn_op35_4.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: IV. Presto | Frédéric Chopin | No |
+| [chpn_op33_4.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 33: No. 4 | Frédéric Chopin | Key: B minor |
+| [chpn_op35_1.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: I. Grave – Doppio movimento | Frédéric Chopin | Key: B♭ minor |
+| [chpn_op35_2.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: II. Scherzo | Frédéric Chopin | Key: E♭ minor |
+| [chpn_op35_3.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: III. Marche funèbre | Frédéric Chopin | Key: B♭ minor |
+| [chpn_op35_4.mid](http://www.piano-midi.de/chopin.htm) | Sonata No. 2 in B♭ minor, Op. 35: IV. Presto | Frédéric Chopin | Key: B♭ minor |
 | [chpn_op53.mid](http://www.piano-midi.de/chopin.htm) | Polonaise in A♭ major 'Heroic', Op. 53 | Frédéric Chopin | No |
-| [chpn_op66.mid](http://www.piano-midi.de/chopin.htm) | Fantaisie-Impromptu, Op. 66 | Frédéric Chopin | No |
+| [chpn_op66.mid](http://www.piano-midi.de/chopin.htm) | Fantaisie-Impromptu, Op. 66 | Frédéric Chopin | Key: C♯ minor |
 | [chpn_op7_1.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 7: No. 1 | Frédéric Chopin | No |
-| [chpn_op7_2.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 7: No. 2 | Frédéric Chopin | No |
+| [chpn_op7_2.mid](http://www.piano-midi.de/chopin.htm) | Mazurkas, Op. 7: No. 2 | Frédéric Chopin | Key: A minor |
 | [chpn-p1.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 1 in C major | Frédéric Chopin | No |
-| [chpn-p10.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 10 in C♯ minor | Frédéric Chopin | No |
+| [chpn-p10.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 10 in C♯ minor | Frédéric Chopin | Key: C♯ minor |
 | [chpn-p11.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 11 in B major | Frédéric Chopin | No |
-| [chpn-p12.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 12 in G♯ minor | Frédéric Chopin | No |
+| [chpn-p12.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 12 in G♯ minor | Frédéric Chopin | Key: G♯ minor |
 | [chpn-p13.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 13 in F♯ major | Frédéric Chopin | No |
-| [chpn-p14.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 14 in E♭ minor | Frédéric Chopin | No |
+| [chpn-p14.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 14 in E♭ minor | Frédéric Chopin | Key: E♭ minor |
 | [chpn-p15.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 15 in D♭ major, 'Raindrop' | Frédéric Chopin | No |
-| [chpn-p16.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 16 in B♭ minor | Frédéric Chopin | No |
+| [chpn-p16.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 16 in B♭ minor | Frédéric Chopin | Key: B♭ minor |
 | [chpn-p17.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 17 in A♭ major | Frédéric Chopin | No |
-| [chpn-p18.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 18 in F minor | Frédéric Chopin | No |
+| [chpn-p18.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 18 in F minor | Frédéric Chopin | Key: F minor |
 | [chpn-p19.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 19 in E♭ major | Frédéric Chopin | No |
-| [chpn-p2.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 2 in A minor | Frédéric Chopin | No |
-| [chpn-p20.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 20 in C minor | Frédéric Chopin | No |
+| [chpn-p2.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 2 in A minor | Frédéric Chopin | Key: A minor |
+| [chpn-p20.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 20 in C minor | Frédéric Chopin | Key: C minor |
 | [chpn-p21.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 21 in B♭ major | Frédéric Chopin | No |
-| [chpn-p22.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 22 in G minor | Frédéric Chopin | No |
+| [chpn-p22.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 22 in G minor | Frédéric Chopin | Key: G minor |
 | [chpn-p23.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 23 in F major | Frédéric Chopin | No |
-| [chpn-p24.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 24 in D minor | Frédéric Chopin | No |
+| [chpn-p24.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 24 in D minor | Frédéric Chopin | Key: D minor |
 | [chpn-p3.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 3 in G major | Frédéric Chopin | No |
-| [chpn-p4.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 4 in E minor | Frédéric Chopin | No |
+| [chpn-p4.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 4 in E minor | Frédéric Chopin | Key: E minor |
 | [chpn-p5.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 5 in D major | Frédéric Chopin | No |
-| [chpn-p6.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 6 in B minor | Frédéric Chopin | No |
+| [chpn-p6.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 6 in B minor | Frédéric Chopin | Key: B minor |
 | [chpn-p7.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 7 in A major | Frédéric Chopin | No |
-| [chpn-p8.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 8 in F♯ minor | Frédéric Chopin | No |
+| [chpn-p8.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 8 in F♯ minor | Frédéric Chopin | Key: F♯ minor |
 | [chpn-p9.mid](http://www.piano-midi.de/chopin.htm) | Préludes, Op. 28: No. 9 in E major | Frédéric Chopin | No |
 | [clementi_opus36_1_1.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 1: I. Spiritoso | Muzio Clementi | No |
 | [clementi_opus36_1_2.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 1: II. Andante | Muzio Clementi | No |
@@ -867,40 +867,40 @@ Every file is Bernd Krueger's, under [CC BY-SA 3.0 DE](https://creativecommons.o
 | [clementi_opus36_6_1.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 6: I. Allegro con spirito | Muzio Clementi | No |
 | [clementi_opus36_6_2.mid](http://www.piano-midi.de/clementi.htm) | Sonatina Op. 36 No. 6: II. Rondo. Allegretto spiritoso. | Muzio Clementi | No |
 | [deb_clai.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: III. Clair de lune | Claude Debussy | No |
-| [deb_menu.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: II. Menuet | Claude Debussy | No |
-| [deb_pass.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: IV. Passepied | Claude Debussy | No |
+| [deb_menu.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: II. Menuet | Claude Debussy | Key: A minor |
+| [deb_pass.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: IV. Passepied | Claude Debussy | Key: F♯ minor |
 | [deb_prel.mid](http://www.piano-midi.de/debuss.htm) | Suite bergamasque: I. Prélude | Claude Debussy | No |
 | [debussy_cc_1.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 1, Doctor Gradus ad Parnassum | Claude Debussy | No |
 | [debussy_cc_2.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 2, Jimbo's Lullaby | Claude Debussy | No |
 | [debussy_cc_3.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 3, Serenade for the Doll | Claude Debussy | No |
-| [debussy_cc_4.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 4, The Snow Is Dancing | Claude Debussy | No |
+| [debussy_cc_4.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 4, The Snow Is Dancing | Claude Debussy | Key: D minor |
 | [debussy_cc_5.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 5, The Little Shepherd | Claude Debussy | No |
 | [debussy_cc_6.mid](http://www.piano-midi.de/debuss.htm) | Children's Corner: No. 6, Golliwogg's Cakewalk | Claude Debussy | No |
 | [god_alb_esp2.mid](http://www.piano-midi.de/godowsky.htm) | Tango (after Albéniz) | Leopold Godowsky | No |
 | [god_chpn_op10_e01.mid](http://www.piano-midi.de/godowsky.htm) | Studies on Chopin's Études: No. 1 | Leopold Godowsky | No |
-| [gra_esp_2.mid](http://www.piano-midi.de/grana.htm) | Danzas españolas, Op. 37: No. 2, Oriental | Enrique Granados | No |
+| [gra_esp_2.mid](http://www.piano-midi.de/grana.htm) | Danzas españolas, Op. 37: No. 2, Oriental | Enrique Granados | Key: C minor |
 | [gra_esp_3.mid](http://www.piano-midi.de/grana.htm) | Danzas españolas, Op. 37: No. 3, Zarabanda | Enrique Granados | No |
 | [gra_esp_4.mid](http://www.piano-midi.de/grana.htm) | Danzas españolas, Op. 37: No. 4, Villanesca | Enrique Granados | No |
 | [grieg_album.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book IV, Op. 47: No. 2, Album Leaf | Edvard Grieg | No |
 | [grieg_berceuse.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book II, Op. 38: No. 1, Berceuse | Edvard Grieg | No |
-| [grieg_brooklet.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book VII, Op. 62: No. 4, Brooklet | Edvard Grieg | No |
+| [grieg_brooklet.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book VII, Op. 62: No. 4, Brooklet | Edvard Grieg | Key: B minor |
 | [grieg_butterfly.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 1, Butterfly | Edvard Grieg | No |
-| [grieg_elfentanz.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book I, Op. 12: No. 4, Fairy Dance | Edvard Grieg | No |
-| [grieg_halling.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book II, Op. 38: No. 4, Halling | Edvard Grieg | No |
-| [grieg_kobold.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book X, Op. 71: No. 3, Puck | Edvard Grieg | No |
+| [grieg_elfentanz.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book I, Op. 12: No. 4, Fairy Dance | Edvard Grieg | Key: E minor |
+| [grieg_halling.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book II, Op. 38: No. 4, Halling | Edvard Grieg | Key: G minor |
+| [grieg_kobold.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book X, Op. 71: No. 3, Puck | Edvard Grieg | Key: E♭ minor |
 | [grieg_march.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book V, Op. 54: No. 2, Norwegian March | Edvard Grieg | No |
-| [grieg_once_upon_a_time.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book X, Op. 71: No. 1, Once Upon a Time | Edvard Grieg | No |
+| [grieg_once_upon_a_time.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book X, Op. 71: No. 1, Once Upon a Time | Edvard Grieg | Key: E minor |
 | [grieg_spring.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 6, To Spring | Edvard Grieg | No |
-| [grieg_voeglein.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 4, Little Bird | Edvard Grieg | No |
+| [grieg_voeglein.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 4, Little Bird | Edvard Grieg | Key: D minor |
 | [grieg_waechter.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book I, Op. 12: No. 3, Watchman's Song | Edvard Grieg | No |
-| [grieg_walzer.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book I, Op. 12: No. 2, Valse | Edvard Grieg | No |
-| [grieg_wanderer.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 2, Solitary Traveller | Edvard Grieg | No |
+| [grieg_walzer.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book I, Op. 12: No. 2, Valse | Edvard Grieg | Key: A minor |
+| [grieg_wanderer.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book III, Op. 43: No. 2, Solitary Traveller | Edvard Grieg | Key: B minor |
 | [grieg_wedding.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book VIII, Op. 65: No. 6, Wedding Day at Troldhaugen | Edvard Grieg | No |
-| [grieg_zwerge.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book V, Op. 54: No. 3, March of the Dwarfs | Edvard Grieg | No |
+| [grieg_zwerge.mid](http://www.piano-midi.de/grieg.htm) | Lyric Pieces Book V, Op. 54: No. 3, March of the Dwarfs | Edvard Grieg | Key: D minor |
 | [hay_40_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in G major, Hob. XVI:40: I. Allegro e innocente | Joseph Haydn | No |
 | [hay_40_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in G major, Hob. XVI:40: II. Presto | Joseph Haydn | No |
 | [haydn_33_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in D major, Hob. XVI:33: I. Allegro | Joseph Haydn | No |
-| [haydn_33_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in D major, Hob. XVI:33: II. Adagio | Joseph Haydn | No |
+| [haydn_33_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in D major, Hob. XVI:33: II. Adagio | Joseph Haydn | Key: D minor |
 | [haydn_33_3.mid](http://www.piano-midi.de/haydn.htm) | Sonata in D major, Hob. XVI:33: III. Tempo di Menuet | Joseph Haydn | No |
 | [haydn_35_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in C major, Hob. XVI:35: I. Allegro con brio | Joseph Haydn | No |
 | [haydn_35_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in C major, Hob. XVI:35: II. Adagio | Joseph Haydn | No |
@@ -918,37 +918,37 @@ Every file is Bernd Krueger's, under [CC BY-SA 3.0 DE](https://creativecommons.o
 | [haydn_9_1.mid](http://www.piano-midi.de/haydn.htm) | Sonata in F major, Hob. XVI:9: I. Allegro | Joseph Haydn | No |
 | [haydn_9_2.mid](http://www.piano-midi.de/haydn.htm) | Sonata in F major, Hob. XVI:9: II. Menuet | Joseph Haydn | No |
 | [haydn_9_3.mid](http://www.piano-midi.de/haydn.htm) | Sonata in F major, Hob. XVI:9: III. Scherzo | Joseph Haydn | No |
-| [liz_donjuan.mid](http://www.piano-midi.de/liszt.htm) | Réminiscences de Don Juan, S. 418 | Franz Liszt | No |
-| [liz_et_trans4.mid](http://www.piano-midi.de/liszt.htm) | Transcendental Études, S. 139: No. 4, 'Mazeppa' | Franz Liszt | No |
+| [liz_donjuan.mid](http://www.piano-midi.de/liszt.htm) | Réminiscences de Don Juan, S. 418 | Franz Liszt | Key: A minor |
+| [liz_et_trans4.mid](http://www.piano-midi.de/liszt.htm) | Transcendental Études, S. 139: No. 4, 'Mazeppa' | Franz Liszt | Key: D minor |
 | [liz_et_trans5.mid](http://www.piano-midi.de/liszt.htm) | Transcendental Études, S. 139: No. 5, 'Feux follets' | Franz Liszt | No |
-| [liz_et_trans8.mid](http://www.piano-midi.de/liszt.htm) | Transcendental Études, S. 139: No. 8, 'Wilde Jagd' | Franz Liszt | No |
-| [liz_et1.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 1 | Franz Liszt | No |
+| [liz_et_trans8.mid](http://www.piano-midi.de/liszt.htm) | Transcendental Études, S. 139: No. 8, 'Wilde Jagd' | Franz Liszt | Key: C minor |
+| [liz_et1.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 1 | Franz Liszt | Key: G minor |
 | [liz_et2.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 2 | Franz Liszt | No |
-| [liz_et3.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 3, 'La Campanella' | Franz Liszt | No |
+| [liz_et3.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 3, 'La Campanella' | Franz Liszt | Key: G♯ minor |
 | [liz_et4.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 4 | Franz Liszt | No |
 | [liz_et5.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 5 | Franz Liszt | No |
-| [liz_et6.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 6 | Franz Liszt | No |
+| [liz_et6.mid](http://www.piano-midi.de/liszt.htm) | Grandes études de Paganini, S. 141: No. 6 | Franz Liszt | Key: A minor |
 | [liz_liebestraum.mid](http://www.piano-midi.de/liszt.htm) | Liebesträume, S. 541: No. 3 | Franz Liszt | No |
-| [liz_rhap02.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 2 | Franz Liszt | No |
+| [liz_rhap02.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 2 | Franz Liszt | Key: C♯ minor |
 | [liz_rhap09.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 9, 'Carnival in Pest' | Franz Liszt | No |
 | [liz_rhap10.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 10 | Franz Liszt | No |
-| [liz_rhap12.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 12 | Franz Liszt | No |
-| [liz_rhap15.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 15, 'Rákóczi March' | Franz Liszt | No |
+| [liz_rhap12.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 12 | Franz Liszt | Key: C♯ minor |
+| [liz_rhap15.mid](http://www.piano-midi.de/liszt.htm) | Hungarian Rhapsodies, S. 244: No. 15, 'Rákóczi March' | Franz Liszt | Key: A minor |
 | [mendel_op19_1.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 1 | Felix Mendelssohn | No |
-| [mendel_op19_2.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 2 | Felix Mendelssohn | No |
+| [mendel_op19_2.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 2 | Felix Mendelssohn | Key: A minor |
 | [mendel_op19_3.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 3 | Felix Mendelssohn | No |
 | [mendel_op19_4.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 4 | Felix Mendelssohn | No |
-| [mendel_op19_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 5 | Felix Mendelssohn | No |
-| [mendel_op19_6.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 6, 'Venetian Gondola Song' | Felix Mendelssohn | No |
+| [mendel_op19_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 5 | Felix Mendelssohn | Key: F♯ minor |
+| [mendel_op19_6.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 1, Op. 19: No. 6, 'Venetian Gondola Song' | Felix Mendelssohn | Key: G minor |
 | [mendel_op30_1.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 1 | Felix Mendelssohn | No |
-| [mendel_op30_2.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 2 | Felix Mendelssohn | No |
+| [mendel_op30_2.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 2 | Felix Mendelssohn | Key: B♭ minor |
 | [mendel_op30_3.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 3 | Felix Mendelssohn | No |
-| [mendel_op30_4.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 4 | Felix Mendelssohn | No |
+| [mendel_op30_4.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 4 | Felix Mendelssohn | Key: B minor |
 | [mendel_op30_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 2, Op. 30: No. 5 | Felix Mendelssohn | No |
-| [mendel_op53_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 4, Op. 53: No. 5, 'Folk Song' | Felix Mendelssohn | No |
-| [mendel_op62_3.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 5, Op. 62: No. 3, 'Funeral March' | Felix Mendelssohn | No |
+| [mendel_op53_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 4, Op. 53: No. 5, 'Folk Song' | Felix Mendelssohn | Key: A minor |
+| [mendel_op62_3.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 5, Op. 62: No. 3, 'Funeral March' | Felix Mendelssohn | Key: E minor |
 | [mendel_op62_4.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 5, Op. 62: No. 4, 'Morning Song' | Felix Mendelssohn | No |
-| [mendel_op62_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 5, Op. 62: No. 5, 'Venetian Gondola Song' | Felix Mendelssohn | No |
+| [mendel_op62_5.mid](http://www.piano-midi.de/mendelssohn.htm) | Songs without Words Book 5, Op. 62: No. 5, 'Venetian Gondola Song' | Felix Mendelssohn | Key: A minor |
 | [mos_op36_6.mid](http://www.piano-midi.de/moszkowski.htm) | Pièces caractéristiques, Op. 36: No. 6, Étincelles | Moritz Moszkowski | No |
 | [mz_311_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 8 in D major, K. 311: I. Allegro con spirito | Wolfgang Amadeus Mozart | No |
 | [mz_311_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 8 in D major, K. 311: II. Andantino con espressione | Wolfgang Amadeus Mozart | No |
@@ -959,12 +959,12 @@ Every file is Bernd Krueger's, under [CC BY-SA 3.0 DE](https://creativecommons.o
 | [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Theme | Wolfgang Amadeus Mozart | Cut: the theme only |
 | [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation I | Wolfgang Amadeus Mozart | Cut: Variation I only |
 | [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation II | Wolfgang Amadeus Mozart | Cut: Variation II only |
-| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation III | Wolfgang Amadeus Mozart | Cut: Variation III only |
+| [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation III | Wolfgang Amadeus Mozart | Cut: Variation III only; Key: A minor |
 | [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation IV | Wolfgang Amadeus Mozart | Cut: Variation IV only |
 | [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation V (Adagio) | Wolfgang Amadeus Mozart | Cut: Variation V (Adagio) only |
 | [mz_331_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: I. Andante grazioso – Variation VI (Allegro) | Wolfgang Amadeus Mozart | Cut: Variation VI (Allegro) only |
 | [mz_331_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: II. Menuetto | Wolfgang Amadeus Mozart | No |
-| [mz_331_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: III. Rondo alla Turca | Wolfgang Amadeus Mozart | No |
+| [mz_331_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 11 in A major, K. 331: III. Rondo alla Turca | Wolfgang Amadeus Mozart | Key: A minor |
 | [mz_332_1.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 12 in F major, K. 332: I. Allegro | Wolfgang Amadeus Mozart | No |
 | [mz_332_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 12 in F major, K. 332: II. Adagio | Wolfgang Amadeus Mozart | No |
 | [mz_332_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 12 in F major, K. 332: III. Assai allegro | Wolfgang Amadeus Mozart | No |
@@ -978,93 +978,93 @@ Every file is Bernd Krueger's, under [CC BY-SA 3.0 DE](https://creativecommons.o
 | [mz_570_2.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 17 in B♭ major, K. 570: II. Adagio | Wolfgang Amadeus Mozart | No |
 | [mz_570_3.mid](http://www.piano-midi.de/mozart.htm) | Sonata No. 17 in B♭ major, K. 570: III. Allegretto | Wolfgang Amadeus Mozart | No |
 | [muss_1.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – Gnomus | Modest Mussorgsky | No |
-| [muss_2.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – Il vecchio Castello | Modest Mussorgsky | No |
-| [muss_3.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – The Tuileries | Modest Mussorgsky | No |
-| [muss_4.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Bydlo | Modest Mussorgsky | No |
-| [muss_5.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – Ballet of the Unhatched Chickens | Modest Mussorgsky | No |
-| [muss_6.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Samuel Goldenberg and Schmuyle | Modest Mussorgsky | No |
-| [muss_7.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – The Market Place of Limoges – Catacombae – Con mortuis in lingua mortua | Modest Mussorgsky | No |
+| [muss_2.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – Il vecchio Castello | Modest Mussorgsky | Key: A minor |
+| [muss_3.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – The Tuileries | Modest Mussorgsky | Key: A minor |
+| [muss_4.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Bydlo | Modest Mussorgsky | Key: G♯ minor |
+| [muss_5.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – Ballet of the Unhatched Chickens | Modest Mussorgsky | Key: A minor |
+| [muss_6.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Samuel Goldenberg and Schmuyle | Modest Mussorgsky | Key: B♭ minor |
+| [muss_7.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: Promenade – The Market Place of Limoges – Catacombae – Con mortuis in lingua mortua | Modest Mussorgsky | Key: G minor |
 | [muss_8.mid](http://www.piano-midi.de/muss.htm) | Pictures at an Exhibition: The Hut on Chicken's Legs (Baba-Yaga) – The Great Gate of Kiev | Modest Mussorgsky | No |
 | [rac_op23_2.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 2 | Sergei Rachmaninoff | No |
-| [rac_op23_3.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 3 | Sergei Rachmaninoff | No |
-| [rac_op23_5.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 5 | Sergei Rachmaninoff | No |
-| [rac_op23_7.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 7 | Sergei Rachmaninoff | No |
-| [rac_op3_2.mid](http://www.piano-midi.de/rach.htm) | Prélude in C♯ minor, Op. 3 No. 2 | Sergei Rachmaninoff | No |
+| [rac_op23_3.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 3 | Sergei Rachmaninoff | Key: D minor |
+| [rac_op23_5.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 5 | Sergei Rachmaninoff | Key: G minor |
+| [rac_op23_7.mid](http://www.piano-midi.de/rach.htm) | 10 Préludes, Op. 23: No. 7 | Sergei Rachmaninoff | Key: C minor |
+| [rac_op3_2.mid](http://www.piano-midi.de/rach.htm) | Prélude in C♯ minor, Op. 3 No. 2 | Sergei Rachmaninoff | Key: C♯ minor |
 | [rac_op32_1.mid](http://www.piano-midi.de/rach.htm) | 13 Préludes, Op. 32: No. 1 | Sergei Rachmaninoff | No |
 | [rac_op32_13.mid](http://www.piano-midi.de/rach.htm) | 13 Préludes, Op. 32: No. 13 | Sergei Rachmaninoff | No |
-| [rac_op33_5.mid](http://www.piano-midi.de/rach.htm) | 8 Études-tableaux, Op. 33: No. 5 | Sergei Rachmaninoff | No |
+| [rac_op33_5.mid](http://www.piano-midi.de/rach.htm) | 8 Études-tableaux, Op. 33: No. 5 | Sergei Rachmaninoff | Key: E♭ minor |
 | [rac_op33_6.mid](http://www.piano-midi.de/rach.htm) | 8 Études-tableaux, Op. 33: No. 6 | Sergei Rachmaninoff | No |
-| [rac_op33_8.mid](http://www.piano-midi.de/rach.htm) | 8 Études-tableaux, Op. 33: No. 8 | Sergei Rachmaninoff | No |
+| [rac_op33_8.mid](http://www.piano-midi.de/rach.htm) | 8 Études-tableaux, Op. 33: No. 8 | Sergei Rachmaninoff | Key: C♯ minor |
 | [rav_eau.mid](http://www.piano-midi.de/ravel.htm) | Jeux d'eau | Maurice Ravel | No |
-| [rav_gib.mid](http://www.piano-midi.de/ravel.htm) | Gaspard de la nuit: II. Le Gibet | Maurice Ravel | No |
+| [rav_gib.mid](http://www.piano-midi.de/ravel.htm) | Gaspard de la nuit: II. Le Gibet | Maurice Ravel | Key: E♭ minor |
 | [rav_ondi.mid](http://www.piano-midi.de/ravel.htm) | Gaspard de la nuit: I. Ondine | Maurice Ravel | No |
-| [rav_scarbo.mid](http://www.piano-midi.de/ravel.htm) | Gaspard de la nuit: III. Scarbo | Maurice Ravel | No |
+| [rav_scarbo.mid](http://www.piano-midi.de/ravel.htm) | Gaspard de la nuit: III. Scarbo | Maurice Ravel | Key: G♯ minor |
 | [ravel_miroirs_1.mid](http://www.piano-midi.de/ravel.htm) | Miroirs: I. Noctuelles | Maurice Ravel | No |
-| [schu_143_1.mid](http://www.piano-midi.de/schub.htm) | Sonata in A minor, D 784, Op. 143: I. Allegro giusto | Franz Schubert | No |
+| [schu_143_1.mid](http://www.piano-midi.de/schub.htm) | Sonata in A minor, D 784, Op. 143: I. Allegro giusto | Franz Schubert | Key: A minor |
 | [schu_143_2.mid](http://www.piano-midi.de/schub.htm) | Sonata in A minor, D 784, Op. 143: II. Andante | Franz Schubert | No |
-| [schu_143_3.mid](http://www.piano-midi.de/schub.htm) | Sonata in A minor, D 784, Op. 143: III. Allegro vivace | Franz Schubert | No |
+| [schu_143_3.mid](http://www.piano-midi.de/schub.htm) | Sonata in A minor, D 784, Op. 143: III. Allegro vivace | Franz Schubert | Key: A minor |
 | [schub_d760_1.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: I. Allegro con fuoco ma non troppo | Franz Schubert | No |
-| [schub_d760_2.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: II. Adagio | Franz Schubert | No |
+| [schub_d760_2.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: II. Adagio | Franz Schubert | Key: C♯ minor |
 | [schub_d760_3.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: III. Presto | Franz Schubert | No |
 | [schub_d760_4.mid](http://www.piano-midi.de/schub.htm) | Fantasia in C major 'Wanderer', D 760, Op. 15: IV. Allegro | Franz Schubert | No |
 | [schub_d960_1.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: I. Molto moderato | Franz Schubert | No |
-| [schub_d960_2.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: II. Andante sostenuto | Franz Schubert | No |
+| [schub_d960_2.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: II. Andante sostenuto | Franz Schubert | Key: C♯ minor |
 | [schub_d960_3.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: III. Scherzo – Allegro vivace con delicatezza | Franz Schubert | No |
 | [schub_d960_4.mid](http://www.piano-midi.de/schub.htm) | Sonata in B♭ major, D 960: IV. Allegro, ma non troppo | Franz Schubert | No |
 | [schubert_D850_1.mid](http://www.piano-midi.de/schub.htm) | Sonata in D major, D 850, Op. 53: I. Allegro vivace | Franz Schubert | No |
 | [schubert_D850_2.mid](http://www.piano-midi.de/schub.htm) | Sonata in D major, D 850, Op. 53: II. Con moto | Franz Schubert | No |
 | [schubert_D850_3.mid](http://www.piano-midi.de/schub.htm) | Sonata in D major, D 850, Op. 53: III. Scherzo | Franz Schubert | No |
 | [schubert_D850_4.mid](http://www.piano-midi.de/schub.htm) | Sonata in D major, D 850, Op. 53: IV. Rondo – Allegro moderato | Franz Schubert | No |
-| [schubert_d935_1.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 1 | Franz Schubert | No |
+| [schubert_d935_1.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 1 | Franz Schubert | Key: F minor |
 | [schubert_d935_2.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 2 | Franz Schubert | No |
 | [schubert_d935_3.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 3 | Franz Schubert | No |
-| [schubert_d935_4.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 4 | Franz Schubert | No |
-| [schuim-1.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 1 | Franz Schubert | No |
+| [schubert_d935_4.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 935, Op. posth. 142: No. 4 | Franz Schubert | Key: F minor |
+| [schuim-1.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 1 | Franz Schubert | Key: C minor |
 | [schuim-2.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 2 | Franz Schubert | No |
 | [schuim-3.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 3 | Franz Schubert | No |
 | [schuim-4.mid](http://www.piano-midi.de/schub.htm) | 4 Impromptus, D 899, Op. 90: No. 4 | Franz Schubert | No |
 | [schumm-1.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 1 | Franz Schubert | No |
 | [schumm-2.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 2 | Franz Schubert | No |
-| [schumm-3.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 3 | Franz Schubert | No |
-| [schumm-4.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 4 | Franz Schubert | No |
-| [schumm-5.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 5 | Franz Schubert | No |
+| [schumm-3.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 3 | Franz Schubert | Key: F minor |
+| [schumm-4.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 4 | Franz Schubert | Key: C♯ minor |
+| [schumm-5.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 5 | Franz Schubert | Key: F minor |
 | [schumm-6.mid](http://www.piano-midi.de/schub.htm) | 6 Moments musicaux, D 780, Op. 94: No. 6 | Franz Schubert | No |
 | [schum_abegg.mid](http://www.piano-midi.de/schum.htm) | Abegg Variations, Op. 1 | Robert Schumann | No |
 | [scn15_1.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 1, Of Foreign Lands and Peoples | Robert Schumann | No |
-| [scn15_10.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 10, Almost Too Serious | Robert Schumann | No |
+| [scn15_10.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 10, Almost Too Serious | Robert Schumann | Key: G♯ minor |
 | [scn15_11.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 11, Frightening | Robert Schumann | No |
-| [scn15_12.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 12, Child Falling Asleep | Robert Schumann | No |
+| [scn15_12.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 12, Child Falling Asleep | Robert Schumann | Key: E minor |
 | [scn15_13.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 13, The Poet Speaks | Robert Schumann | No |
 | [scn15_2.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 2, A Curious Story | Robert Schumann | No |
-| [scn15_3.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 3, Blind Man's Buff | Robert Schumann | No |
+| [scn15_3.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 3, Blind Man's Buff | Robert Schumann | Key: B minor |
 | [scn15_4.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 4, Pleading Child | Robert Schumann | No |
 | [scn15_5.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 5, Happy Enough | Robert Schumann | No |
 | [scn15_6.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 6, An Important Event | Robert Schumann | No |
 | [scn15_7.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 7, Träumerei | Robert Schumann | No |
 | [scn15_8.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 8, By the Fireside | Robert Schumann | No |
 | [scn15_9.mid](http://www.piano-midi.de/schum.htm) | Scenes from Childhood, Op. 15: No. 9, Knight of the Hobby-Horse | Robert Schumann | No |
-| [scn16_1.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 1 | Robert Schumann | No |
+| [scn16_1.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 1 | Robert Schumann | Key: D minor |
 | [scn16_2.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 2 | Robert Schumann | No |
-| [scn16_3.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 3 | Robert Schumann | No |
+| [scn16_3.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 3 | Robert Schumann | Key: G minor |
 | [scn16_4.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 4 | Robert Schumann | No |
-| [scn16_5.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 5 | Robert Schumann | No |
+| [scn16_5.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 5 | Robert Schumann | Key: G minor |
 | [scn16_6.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 6 | Robert Schumann | No |
-| [scn16_7.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 7 | Robert Schumann | No |
-| [scn16_8.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 8 | Robert Schumann | No |
+| [scn16_7.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 7 | Robert Schumann | Key: C minor |
+| [scn16_8.mid](http://www.piano-midi.de/schum.htm) | Kreisleriana, Op. 16: No. 8 | Robert Schumann | Key: G minor |
 | [scn68_10.mid](http://www.piano-midi.de/schum.htm) | Album for the Young, Op. 68: No. 10, The Happy Farmer | Robert Schumann | No |
-| [scn68_12.mid](http://www.piano-midi.de/schum.htm) | Album for the Young, Op. 68: No. 12, Knecht Ruprecht | Robert Schumann | No |
+| [scn68_12.mid](http://www.piano-midi.de/schum.htm) | Album for the Young, Op. 68: No. 12, Knecht Ruprecht | Robert Schumann | Key: A minor |
 | [fruehlingsrauschen.mid](http://www.piano-midi.de/sinding.htm) | Rustle of Spring, Op. 32 No. 3 | Christian Sinding | No |
 | [ty_april.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: April – Snowdrop | Pyotr Ilyich Tchaikovsky | No |
-| [ty_august.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: August – Harvest | Pyotr Ilyich Tchaikovsky | No |
+| [ty_august.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: August – Harvest | Pyotr Ilyich Tchaikovsky | Key: B minor |
 | [ty_dezember.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: December – Christmas | Pyotr Ilyich Tchaikovsky | No |
 | [ty_februar.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: February – Carnival | Pyotr Ilyich Tchaikovsky | No |
 | [ty_januar.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: January – At the Fireside | Pyotr Ilyich Tchaikovsky | No |
 | [ty_juli.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: July – Song of the Reaper | Pyotr Ilyich Tchaikovsky | No |
-| [ty_juni.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: June – Barcarolle | Pyotr Ilyich Tchaikovsky | No |
-| [ty_maerz.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: March – Song of the Lark | Pyotr Ilyich Tchaikovsky | No |
+| [ty_juni.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: June – Barcarolle | Pyotr Ilyich Tchaikovsky | Key: G minor |
+| [ty_maerz.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: March – Song of the Lark | Pyotr Ilyich Tchaikovsky | Key: G minor |
 | [ty_mai.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: May – Starlight Nights | Pyotr Ilyich Tchaikovsky | No |
 | [ty_november.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: November – Troika Ride | Pyotr Ilyich Tchaikovsky | No |
-| [ty_oktober.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: October – Autumn Song | Pyotr Ilyich Tchaikovsky | No |
+| [ty_oktober.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: October – Autumn Song | Pyotr Ilyich Tchaikovsky | Key: D minor |
 | [ty_september.mid](http://www.piano-midi.de/tschai.htm) | The Seasons, Op. 37a: September – The Hunt | Pyotr Ilyich Tchaikovsky | No |
 
 ## Replaced
