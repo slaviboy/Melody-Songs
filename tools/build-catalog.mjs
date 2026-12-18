@@ -21,7 +21,7 @@
 //   --mutopia <clone>       a clone of github.com/MutopiaProject/MutopiaProject at that commit, with the manifest's
 //                           licence commit fetched too: titles and typesetters come from each piece's own LilyPond
 //                           header, its licence from the same header at the licence commit (the version it was
-//                           published under; README.md, "Which licence version");
+//                           published under; README.md, "Which licence version (Mutopia)");
 //   --midi <folder>         where the MIDI files are, Mutopia's and piano-midi.de's (searched recursively; found by
 //                           size and SHA-256, so names and layout do not matter); may be given more than once;
 //   --download <folder>     optional: MIDI files not found under --midi are fetched from mutopiaproject.org and
